@@ -1,0 +1,6247 @@
+{
+  "openapi": "3.1.0",
+  "info": {
+    "title": "Virgin Media Hub 5 local REST API (UI-derived)",
+    "version": "0.1.0",
+    "description": "Unofficial inventory extracted from the Hub 5 admin UI JavaScript bundle fetched from the local gateway. Firmware reported by the user: LG-RDK_13.7.3-2509.5. Paths and verbs are observed in UI calls; most response schemas remain generic pending authenticated response capture. This undocumented API may change with firmware. Request and selected response shapes are inferred from field access and object construction in the bundle; they are not all confirmed against live authenticated responses."
+  },
+  "servers": [
+    {
+      "url": "https://192.168.0.1/rest/v1",
+      "description": "Default Hub 5 LAN address; replace with the gateway address if different."
+    }
+  ],
+  "security": [
+    {
+      "bearerAuth": []
+    }
+  ],
+  "components": {
+    "securitySchemes": {
+      "bearerAuth": {
+        "type": "http",
+        "scheme": "bearer",
+        "description": "Token returned by POST /user/login. The Hub permits only one admin session at a time."
+      }
+    }
+  },
+  "paths": {
+    "/cablemodem/downstream": {
+      "get": {
+        "operationId": "getCablemodemDownstream",
+        "summary": "GET /cablemodem/downstream",
+        "tags": [
+          "cablemodem"
+        ],
+        "responses": {
+          "200": {
+            "description": "Successful response; response schema not exhaustively captured.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "additionalProperties": true
+                }
+              }
+            }
+          },
+          "default": {
+            "description": "Hub API error response."
+          }
+        },
+        "security": [
+          {
+            "bearerAuth": []
+          }
+        ]
+      }
+    },
+    "/cablemodem/downstream/primary_": {
+      "get": {
+        "operationId": "getCablemodemDownstreamPrimary",
+        "summary": "GET /cablemodem/downstream/primary_",
+        "tags": [
+          "cablemodem"
+        ],
+        "responses": {
+          "200": {
+            "description": "Successful response; response schema not exhaustively captured.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "additionalProperties": true
+                }
+              }
+            }
+          },
+          "default": {
+            "description": "Hub API error response."
+          }
+        },
+        "security": [
+          {
+            "bearerAuth": []
+          }
+        ]
+      }
+    },
+    "/cablemodem/serviceflows": {
+      "get": {
+        "operationId": "getCablemodemServiceflows",
+        "summary": "GET /cablemodem/serviceflows",
+        "tags": [
+          "cablemodem"
+        ],
+        "responses": {
+          "200": {
+            "description": "Successful response; response schema not exhaustively captured.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "additionalProperties": true
+                }
+              }
+            }
+          },
+          "default": {
+            "description": "Hub API error response."
+          }
+        },
+        "security": [
+          {
+            "bearerAuth": []
+          }
+        ]
+      }
+    },
+    "/cablemodem/state": {
+      "get": {
+        "operationId": "getCablemodemState",
+        "summary": "GET /cablemodem/state",
+        "tags": [
+          "cablemodem"
+        ],
+        "responses": {
+          "200": {
+            "description": "Successful response; response schema not exhaustively captured.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "additionalProperties": true
+                }
+              }
+            }
+          },
+          "default": {
+            "description": "Hub API error response."
+          }
+        },
+        "security": [
+          {
+            "bearerAuth": []
+          }
+        ]
+      }
+    },
+    "/cablemodem/state_": {
+      "get": {
+        "operationId": "getCablemodemStateLegacyVariant",
+        "summary": "GET /cablemodem/state_",
+        "tags": [
+          "cablemodem"
+        ],
+        "responses": {
+          "200": {
+            "description": "Successful response; response schema not exhaustively captured.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "additionalProperties": true
+                }
+              }
+            }
+          },
+          "default": {
+            "description": "Hub API error response."
+          }
+        },
+        "security": [
+          {
+            "bearerAuth": []
+          }
+        ]
+      }
+    },
+    "/cablemodem/upstream": {
+      "get": {
+        "operationId": "getCablemodemUpstream",
+        "summary": "GET /cablemodem/upstream",
+        "tags": [
+          "cablemodem"
+        ],
+        "responses": {
+          "200": {
+            "description": "Successful response; response schema not exhaustively captured.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "additionalProperties": true
+                }
+              }
+            }
+          },
+          "default": {
+            "description": "Hub API error response."
+          }
+        },
+        "security": [
+          {
+            "bearerAuth": []
+          }
+        ]
+      }
+    },
+    "/cablemodem/upstream/primary_": {
+      "get": {
+        "operationId": "getCablemodemUpstreamPrimary",
+        "summary": "GET /cablemodem/upstream/primary_",
+        "tags": [
+          "cablemodem"
+        ],
+        "responses": {
+          "200": {
+            "description": "Successful response; response schema not exhaustively captured.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "additionalProperties": true
+                }
+              }
+            }
+          },
+          "default": {
+            "description": "Hub API error response."
+          }
+        },
+        "security": [
+          {
+            "bearerAuth": []
+          }
+        ]
+      }
+    },
+    "/echo": {
+      "post": {
+        "operationId": "postEcho",
+        "summary": "POST /echo",
+        "tags": [
+          "echo"
+        ],
+        "responses": {
+          "200": {
+            "description": "Successful response; response schema not exhaustively captured.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "additionalProperties": true
+                }
+              }
+            }
+          },
+          "default": {
+            "description": "Hub API error response."
+          }
+        },
+        "security": [
+          {
+            "bearerAuth": []
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "oneOf": [
+                  {
+                    "type": "object",
+                    "properties": {
+                      "echoData": {
+                        "type": "string"
+                      }
+                    },
+                    "required": [
+                      "echoData"
+                    ],
+                    "additionalProperties": true
+                  },
+                  {
+                    "type": "object",
+                    "properties": {
+                      "echoStatus": {
+                        "type": "string"
+                      }
+                    },
+                    "required": [
+                      "echoStatus"
+                    ],
+                    "additionalProperties": true
+                  }
+                ]
+              }
+            }
+          }
+        },
+        "x-schema-inferred-from-ui": true
+      }
+    },
+    "/mta/lines": {
+      "get": {
+        "operationId": "getMtaLines",
+        "summary": "GET /mta/lines",
+        "tags": [
+          "mta"
+        ],
+        "responses": {
+          "200": {
+            "description": "Successful response; response schema not exhaustively captured.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "additionalProperties": true
+                }
+              }
+            }
+          },
+          "default": {
+            "description": "Hub API error response."
+          }
+        },
+        "security": [
+          {
+            "bearerAuth": []
+          }
+        ]
+      }
+    },
+    "/network/ddns/clients": {
+      "get": {
+        "operationId": "getNetworkDdnsClients",
+        "summary": "GET /network/ddns/clients",
+        "tags": [
+          "network"
+        ],
+        "responses": {
+          "200": {
+            "description": "Successful response; response schema not exhaustively captured.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "additionalProperties": true
+                }
+              }
+            }
+          },
+          "default": {
+            "description": "Hub API error response."
+          }
+        },
+        "security": [
+          {
+            "bearerAuth": []
+          }
+        ]
+      },
+      "post": {
+        "operationId": "postNetworkDdnsClients",
+        "summary": "POST /network/ddns/clients",
+        "tags": [
+          "network"
+        ],
+        "security": [
+          {
+            "bearerAuth": []
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Successful response; response schema not exhaustively captured.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "additionalProperties": true
+                }
+              }
+            }
+          },
+          "default": {
+            "description": "Hub API error response."
+          }
+        },
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "properties": {
+                  "client": {
+                    "type": "object",
+                    "properties": {
+                      "enable": {
+                        "type": "boolean"
+                      },
+                      "hostname": {
+                        "type": "string"
+                      },
+                      "password": {
+                        "type": "string",
+                        "format": "password"
+                      },
+                      "service": {
+                        "type": "string"
+                      },
+                      "username": {
+                        "type": "string"
+                      }
+                    },
+                    "additionalProperties": true
+                  }
+                },
+                "required": [
+                  "client"
+                ],
+                "additionalProperties": true
+              }
+            }
+          }
+        },
+        "x-schema-inferred-from-ui": true
+      }
+    },
+    "/network/ddns/clients/{clientId}": {
+      "patch": {
+        "operationId": "patchNetworkDdnsClientsByClientid",
+        "summary": "PATCH /network/ddns/clients/{clientId}",
+        "tags": [
+          "network"
+        ],
+        "responses": {
+          "200": {
+            "description": "Successful response; response schema not exhaustively captured.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "additionalProperties": true
+                }
+              }
+            }
+          },
+          "default": {
+            "description": "Hub API error response."
+          }
+        },
+        "security": [
+          {
+            "bearerAuth": []
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "properties": {
+                  "client": {
+                    "type": "object",
+                    "properties": {
+                      "enable": {
+                        "type": "boolean"
+                      },
+                      "hostname": {
+                        "type": "string"
+                      },
+                      "password": {
+                        "type": "string",
+                        "format": "password"
+                      },
+                      "service": {
+                        "type": "string"
+                      },
+                      "username": {
+                        "type": "string"
+                      }
+                    },
+                    "additionalProperties": true
+                  }
+                },
+                "required": [
+                  "client"
+                ],
+                "additionalProperties": true
+              }
+            }
+          }
+        },
+        "parameters": [
+          {
+            "name": "clientId",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "x-schema-inferred-from-ui": true
+      }
+    },
+    "/network/ddns/clients/{clientId}/state": {
+      "get": {
+        "operationId": "getNetworkDdnsClientsByClientidState",
+        "summary": "GET /network/ddns/clients/{clientId}/state",
+        "tags": [
+          "network"
+        ],
+        "responses": {
+          "200": {
+            "description": "Successful response; response schema not exhaustively captured.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "additionalProperties": true
+                }
+              }
+            }
+          },
+          "default": {
+            "description": "Hub API error response."
+          }
+        },
+        "security": [
+          {
+            "bearerAuth": []
+          }
+        ],
+        "parameters": [
+          {
+            "name": "clientId",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ]
+      }
+    },
+    "/network/ddns/services": {
+      "get": {
+        "operationId": "getNetworkDdnsServices",
+        "summary": "GET /network/ddns/services",
+        "tags": [
+          "network"
+        ],
+        "responses": {
+          "200": {
+            "description": "Successful response; response schema not exhaustively captured.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "additionalProperties": true
+                }
+              }
+            }
+          },
+          "default": {
+            "description": "Hub API error response."
+          }
+        },
+        "security": [
+          {
+            "bearerAuth": []
+          }
+        ]
+      }
+    },
+    "/network/dns": {
+      "get": {
+        "operationId": "getNetworkDns",
+        "summary": "GET /network/dns",
+        "tags": [
+          "network"
+        ],
+        "responses": {
+          "200": {
+            "description": "Successful response; response schema not exhaustively captured.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "dns": {
+                      "type": "object",
+                      "properties": {
+                        "overridden": {
+                          "type": "boolean"
+                        },
+                        "ipv4": {
+                          "type": "object",
+                          "properties": {
+                            "primary": {
+                              "type": "string",
+                              "format": "ipv4"
+                            },
+                            "secondary": {
+                              "type": "string",
+                              "format": "ipv4"
+                            }
+                          },
+                          "additionalProperties": true
+                        },
+                        "ipv6": {
+                          "type": "object",
+                          "properties": {
+                            "primary": {
+                              "type": "string",
+                              "format": "ipv6"
+                            },
+                            "secondary": {
+                              "type": "string",
+                              "format": "ipv6"
+                            }
+                          },
+                          "additionalProperties": true
+                        }
+                      },
+                      "additionalProperties": true
+                    }
+                  },
+                  "required": [
+                    "dns"
+                  ],
+                  "additionalProperties": true
+                }
+              }
+            }
+          },
+          "default": {
+            "description": "Hub API error response."
+          }
+        },
+        "security": [
+          {
+            "bearerAuth": []
+          }
+        ],
+        "x-response-schema-inferred-from-ui": true
+      },
+      "put": {
+        "operationId": "putNetworkDns",
+        "summary": "PUT /network/dns",
+        "tags": [
+          "network"
+        ],
+        "responses": {
+          "200": {
+            "description": "Successful response; response schema not exhaustively captured.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "additionalProperties": true
+                }
+              }
+            }
+          },
+          "default": {
+            "description": "Hub API error response."
+          }
+        },
+        "security": [
+          {
+            "bearerAuth": []
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "properties": {
+                  "dns": {
+                    "type": "object",
+                    "properties": {
+                      "overridden": {
+                        "type": "boolean"
+                      },
+                      "ipv4": {
+                        "type": "object",
+                        "properties": {
+                          "primary": {
+                            "type": "string",
+                            "format": "ipv4"
+                          },
+                          "secondary": {
+                            "type": "string",
+                            "format": "ipv4"
+                          }
+                        },
+                        "additionalProperties": true
+                      },
+                      "ipv6": {
+                        "type": "object",
+                        "properties": {
+                          "primary": {
+                            "type": "string",
+                            "format": "ipv6"
+                          },
+                          "secondary": {
+                            "type": "string",
+                            "format": "ipv6"
+                          }
+                        },
+                        "additionalProperties": true
+                      }
+                    },
+                    "additionalProperties": true
+                  }
+                },
+                "required": [
+                  "dns"
+                ],
+                "additionalProperties": true
+              }
+            }
+          }
+        },
+        "x-schema-inferred-from-ui": true
+      }
+    },
+    "/network/hosts": {
+      "get": {
+        "operationId": "getNetworkHosts",
+        "summary": "GET /network/hosts",
+        "tags": [
+          "network"
+        ],
+        "responses": {
+          "200": {
+            "description": "Successful response; response schema not exhaustively captured.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "hosts": {
+                      "type": "object",
+                      "properties": {
+                        "hosts": {
+                          "type": "array",
+                          "items": {
+                            "type": "object",
+                            "properties": {
+                              "macAddress": {
+                                "type": "string"
+                              },
+                              "config": {
+                                "type": "object",
+                                "properties": {
+                                  "connected": {
+                                    "type": "boolean"
+                                  },
+                                  "deviceName": {
+                                    "type": "string"
+                                  },
+                                  "hostname": {
+                                    "type": "string"
+                                  },
+                                  "interface": {
+                                    "type": "string"
+                                  },
+                                  "ipv4": {
+                                    "type": "object",
+                                    "properties": {
+                                      "address": {
+                                        "type": "string",
+                                        "format": "ipv4"
+                                      },
+                                      "leaseTimeRemaining": {
+                                        "type": "integer",
+                                        "minimum": 0
+                                      }
+                                    },
+                                    "additionalProperties": true
+                                  },
+                                  "wifi": {
+                                    "type": "object",
+                                    "properties": {
+                                      "band": {
+                                        "type": "string"
+                                      },
+                                      "ssid": {
+                                        "type": "string"
+                                      }
+                                    },
+                                    "additionalProperties": true
+                                  },
+                                  "ethernet": {
+                                    "type": "object",
+                                    "properties": {
+                                      "port": {
+                                        "type": "integer",
+                                        "minimum": 0
+                                      }
+                                    },
+                                    "additionalProperties": true
+                                  }
+                                },
+                                "additionalProperties": true
+                              }
+                            },
+                            "additionalProperties": true
+                          }
+                        }
+                      },
+                      "additionalProperties": true
+                    }
+                  },
+                  "required": [
+                    "hosts"
+                  ],
+                  "additionalProperties": true
+                }
+              }
+            }
+          },
+          "default": {
+            "description": "Hub API error response."
+          }
+        },
+        "security": [
+          {
+            "bearerAuth": []
+          }
+        ],
+        "x-response-schema-inferred-from-ui": true
+      }
+    },
+    "/network/ipportfilters": {
+      "get": {
+        "operationId": "getNetworkIpportfilters",
+        "summary": "GET /network/ipportfilters",
+        "tags": [
+          "network"
+        ],
+        "responses": {
+          "200": {
+            "description": "Successful response; response schema not exhaustively captured.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "additionalProperties": true
+                }
+              }
+            }
+          },
+          "default": {
+            "description": "Hub API error response."
+          }
+        },
+        "security": [
+          {
+            "bearerAuth": []
+          }
+        ]
+      }
+    },
+    "/network/ipv4/dhcp": {
+      "get": {
+        "operationId": "getNetworkIpv4Dhcp",
+        "summary": "GET /network/ipv4/dhcp",
+        "tags": [
+          "network"
+        ],
+        "responses": {
+          "200": {
+            "description": "Successful response; response schema not exhaustively captured.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "dhcp": {
+                      "type": "object",
+                      "properties": {
+                        "status": {
+                          "type": "boolean"
+                        },
+                        "enable": {
+                          "type": "boolean"
+                        },
+                        "minAddress": {
+                          "type": "string",
+                          "format": "ipv4"
+                        },
+                        "maxAddress": {
+                          "type": "string",
+                          "format": "ipv4"
+                        },
+                        "subnetMask": {
+                          "type": "string",
+                          "format": "ipv4"
+                        },
+                        "leaseTime": {
+                          "type": "integer",
+                          "minimum": 120,
+                          "maximum": 604800
+                        },
+                        "lease": {
+                          "type": "integer",
+                          "minimum": 120,
+                          "maximum": 604800
+                        },
+                        "allowedIps": {
+                          "type": "array",
+                          "items": {
+                            "type": "object",
+                            "properties": {
+                              "lanAllowedSubnetIp": {
+                                "type": "string",
+                                "format": "ipv4"
+                              },
+                              "lanAllowedSubnetMask": {
+                                "type": "string",
+                                "format": "ipv4"
+                              }
+                            },
+                            "additionalProperties": true
+                          }
+                        }
+                      },
+                      "additionalProperties": true
+                    }
+                  },
+                  "required": [
+                    "dhcp"
+                  ],
+                  "additionalProperties": true
+                }
+              }
+            }
+          },
+          "default": {
+            "description": "Hub API error response."
+          }
+        },
+        "security": [
+          {
+            "bearerAuth": []
+          }
+        ],
+        "x-response-schema-inferred-from-ui": true
+      },
+      "put": {
+        "operationId": "putNetworkIpv4Dhcp",
+        "summary": "PUT /network/ipv4/dhcp",
+        "tags": [
+          "network"
+        ],
+        "responses": {
+          "200": {
+            "description": "Successful response; response schema not exhaustively captured.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "additionalProperties": true
+                }
+              }
+            }
+          },
+          "default": {
+            "description": "Hub API error response."
+          }
+        },
+        "security": [
+          {
+            "bearerAuth": []
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "properties": {
+                  "dhcp": {
+                    "type": "object",
+                    "properties": {
+                      "enable": {
+                        "type": "boolean"
+                      },
+                      "minAddress": {
+                        "type": "string",
+                        "format": "ipv4"
+                      },
+                      "maxAddress": {
+                        "type": "string",
+                        "format": "ipv4"
+                      },
+                      "subnetMask": {
+                        "type": "string",
+                        "format": "ipv4"
+                      },
+                      "leaseTime": {
+                        "type": "integer",
+                        "minimum": 120,
+                        "maximum": 604800
+                      }
+                    },
+                    "required": [
+                      "enable",
+                      "minAddress",
+                      "maxAddress",
+                      "subnetMask",
+                      "leaseTime"
+                    ],
+                    "additionalProperties": true
+                  }
+                },
+                "required": [
+                  "dhcp"
+                ],
+                "additionalProperties": true
+              }
+            }
+          }
+        },
+        "x-schema-inferred-from-ui": true
+      }
+    },
+    "/network/ipv4/dmz": {
+      "get": {
+        "operationId": "getNetworkIpv4Dmz",
+        "summary": "GET /network/ipv4/dmz",
+        "tags": [
+          "network"
+        ],
+        "responses": {
+          "200": {
+            "description": "Successful response; response schema not exhaustively captured.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "additionalProperties": true
+                }
+              }
+            }
+          },
+          "default": {
+            "description": "Hub API error response."
+          }
+        },
+        "security": [
+          {
+            "bearerAuth": []
+          }
+        ]
+      },
+      "put": {
+        "operationId": "putNetworkIpv4Dmz",
+        "summary": "PUT /network/ipv4/dmz",
+        "tags": [
+          "network"
+        ],
+        "responses": {
+          "200": {
+            "description": "Successful response; response schema not exhaustively captured.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "additionalProperties": true
+                }
+              }
+            }
+          },
+          "default": {
+            "description": "Hub API error response."
+          }
+        },
+        "security": [
+          {
+            "bearerAuth": []
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "properties": {
+                  "dmz": {
+                    "type": "object",
+                    "properties": {
+                      "enable": {
+                        "type": "boolean"
+                      },
+                      "internalIp": {
+                        "type": "string",
+                        "format": "ipv4"
+                      }
+                    },
+                    "additionalProperties": true
+                  }
+                },
+                "required": [
+                  "dmz"
+                ],
+                "additionalProperties": true
+              }
+            }
+          }
+        },
+        "x-schema-inferred-from-ui": true
+      }
+    },
+    "/network/ipv4/firewall": {
+      "put": {
+        "operationId": "putNetworkIpv4Firewall",
+        "summary": "PUT /network/ipv4/firewall",
+        "tags": [
+          "network"
+        ],
+        "responses": {
+          "200": {
+            "description": "Successful response; response schema not exhaustively captured.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "additionalProperties": true
+                }
+              }
+            }
+          },
+          "default": {
+            "description": "Hub API error response."
+          }
+        },
+        "security": [
+          {
+            "bearerAuth": []
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "properties": {
+                  "firewall": {
+                    "type": "object",
+                    "properties": {
+                      "enable": {
+                        "type": "boolean"
+                      },
+                      "blockFragmentedIpPackets": {
+                        "type": "boolean"
+                      },
+                      "ipFloodDetect": {
+                        "type": "boolean"
+                      },
+                      "portScanProtect": {
+                        "type": "boolean"
+                      }
+                    },
+                    "additionalProperties": true
+                  }
+                },
+                "required": [
+                  "firewall"
+                ],
+                "additionalProperties": true
+              }
+            }
+          }
+        },
+        "x-schema-inferred-from-ui": true
+      },
+      "get": {
+        "operationId": "getNetworkIpv4Firewall",
+        "summary": "GET /network/ipv4/firewall",
+        "tags": [
+          "network"
+        ],
+        "responses": {
+          "200": {
+            "description": "Successful response; response schema not exhaustively captured.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "firewall": {
+                      "type": "object",
+                      "properties": {
+                        "enable": {
+                          "type": "boolean"
+                        },
+                        "blockFragmentedIpPackets": {
+                          "type": "boolean"
+                        },
+                        "ipFloodDetect": {
+                          "type": "boolean"
+                        },
+                        "portScanProtect": {
+                          "type": "boolean"
+                        }
+                      },
+                      "additionalProperties": true
+                    }
+                  },
+                  "required": [
+                    "firewall"
+                  ],
+                  "additionalProperties": true
+                }
+              }
+            }
+          },
+          "default": {
+            "description": "Hub API error response."
+          }
+        },
+        "security": [
+          {
+            "bearerAuth": []
+          }
+        ],
+        "x-response-schema-inferred-from-ui": true
+      }
+    },
+    "/network/ipv4/info": {
+      "get": {
+        "operationId": "getNetworkIpv4Info",
+        "summary": "GET /network/ipv4/info",
+        "tags": [
+          "network"
+        ],
+        "responses": {
+          "200": {
+            "description": "Successful response; response schema not exhaustively captured.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "info": {
+                      "type": "object",
+                      "properties": {
+                        "lanIpAddress": {
+                          "type": "string",
+                          "format": "ipv4"
+                        },
+                        "lanSubnet": {
+                          "type": "string",
+                          "format": "ipv4"
+                        },
+                        "lanSubnetMask": {
+                          "type": "string",
+                          "format": "ipv4"
+                        }
+                      },
+                      "additionalProperties": true
+                    }
+                  },
+                  "required": [
+                    "info"
+                  ],
+                  "additionalProperties": true
+                }
+              }
+            }
+          },
+          "default": {
+            "description": "Hub API error response."
+          }
+        },
+        "security": [
+          {
+            "bearerAuth": []
+          }
+        ],
+        "x-response-schema-inferred-from-ui": true
+      }
+    },
+    "/network/ipv4/ipportfilters": {
+      "get": {
+        "operationId": "getNetworkIpv4Ipportfilters",
+        "summary": "GET /network/ipv4/ipportfilters",
+        "tags": [
+          "network"
+        ],
+        "responses": {
+          "200": {
+            "description": "Successful response; response schema not exhaustively captured.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "additionalProperties": true
+                }
+              }
+            }
+          },
+          "default": {
+            "description": "Hub API error response."
+          }
+        },
+        "security": [
+          {
+            "bearerAuth": []
+          }
+        ]
+      },
+      "post": {
+        "operationId": "postNetworkIpv4Ipportfilters",
+        "summary": "POST /network/ipv4/ipportfilters",
+        "tags": [
+          "network"
+        ],
+        "responses": {
+          "200": {
+            "description": "Successful response; response schema not exhaustively captured.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "additionalProperties": true
+                }
+              }
+            }
+          },
+          "default": {
+            "description": "Hub API error response."
+          }
+        },
+        "security": [
+          {
+            "bearerAuth": []
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "properties": {
+                  "filter": {
+                    "type": "object",
+                    "properties": {
+                      "enable": {
+                        "type": "boolean"
+                      },
+                      "protocol": {
+                        "type": "string",
+                        "enum": [
+                          "all",
+                          "tcp",
+                          "udp",
+                          "tcp_udp"
+                        ]
+                      },
+                      "sourceStartAddress": {
+                        "type": "string",
+                        "format": "ipv4"
+                      },
+                      "sourceEndAddress": {
+                        "type": "string",
+                        "format": "ipv4"
+                      },
+                      "destinationStartAddress": {
+                        "type": "string",
+                        "format": "ipv4"
+                      },
+                      "destinationEndAddress": {
+                        "type": "string",
+                        "format": "ipv4"
+                      },
+                      "sourceStartPort": {
+                        "type": "integer",
+                        "minimum": 0,
+                        "maximum": 65535
+                      },
+                      "sourceEndPort": {
+                        "type": "integer",
+                        "minimum": 0,
+                        "maximum": 65535
+                      },
+                      "destinationStartPort": {
+                        "type": "integer",
+                        "minimum": 0,
+                        "maximum": 65535
+                      },
+                      "destinationEndPort": {
+                        "type": "integer",
+                        "minimum": 0,
+                        "maximum": 65535
+                      }
+                    },
+                    "additionalProperties": true
+                  }
+                },
+                "required": [
+                  "filter"
+                ],
+                "additionalProperties": true
+              }
+            }
+          }
+        },
+        "x-schema-inferred-from-ui": true
+      }
+    },
+    "/network/ipv4/ipportfilters/{ruleId}": {
+      "delete": {
+        "operationId": "deleteNetworkIpv4IpportfiltersByRuleid",
+        "summary": "DELETE /network/ipv4/ipportfilters/{ruleId}",
+        "tags": [
+          "network"
+        ],
+        "responses": {
+          "200": {
+            "description": "Successful response; response schema not exhaustively captured.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "additionalProperties": true
+                }
+              }
+            }
+          },
+          "default": {
+            "description": "Hub API error response."
+          }
+        },
+        "security": [
+          {
+            "bearerAuth": []
+          }
+        ],
+        "parameters": [
+          {
+            "name": "ruleId",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "integer"
+            }
+          }
+        ]
+      },
+      "patch": {
+        "operationId": "patchNetworkIpv4IpportfiltersByRuleid",
+        "summary": "PATCH /network/ipv4/ipportfilters/{ruleId}",
+        "tags": [
+          "network"
+        ],
+        "responses": {
+          "200": {
+            "description": "Successful response; response schema not exhaustively captured.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "additionalProperties": true
+                }
+              }
+            }
+          },
+          "default": {
+            "description": "Hub API error response."
+          }
+        },
+        "security": [
+          {
+            "bearerAuth": []
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "properties": {
+                  "filter": {
+                    "type": "object",
+                    "properties": {
+                      "enable": {
+                        "type": "boolean"
+                      },
+                      "protocol": {
+                        "type": "string",
+                        "enum": [
+                          "all",
+                          "tcp",
+                          "udp",
+                          "tcp_udp"
+                        ]
+                      },
+                      "sourceStartAddress": {
+                        "type": "string",
+                        "format": "ipv4"
+                      },
+                      "sourceEndAddress": {
+                        "type": "string",
+                        "format": "ipv4"
+                      },
+                      "destinationStartAddress": {
+                        "type": "string",
+                        "format": "ipv4"
+                      },
+                      "destinationEndAddress": {
+                        "type": "string",
+                        "format": "ipv4"
+                      },
+                      "sourceStartPort": {
+                        "type": "integer",
+                        "minimum": 0,
+                        "maximum": 65535
+                      },
+                      "sourceEndPort": {
+                        "type": "integer",
+                        "minimum": 0,
+                        "maximum": 65535
+                      },
+                      "destinationStartPort": {
+                        "type": "integer",
+                        "minimum": 0,
+                        "maximum": 65535
+                      },
+                      "destinationEndPort": {
+                        "type": "integer",
+                        "minimum": 0,
+                        "maximum": 65535
+                      }
+                    },
+                    "additionalProperties": true
+                  }
+                },
+                "required": [
+                  "filter"
+                ],
+                "additionalProperties": true
+              }
+            }
+          }
+        },
+        "parameters": [
+          {
+            "name": "ruleId",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "integer"
+            }
+          }
+        ],
+        "x-schema-inferred-from-ui": true
+      }
+    },
+    "/network/ipv6/dhcp": {
+      "get": {
+        "operationId": "getNetworkIpv6Dhcp",
+        "summary": "GET /network/ipv6/dhcp",
+        "tags": [
+          "network"
+        ],
+        "responses": {
+          "200": {
+            "description": "Successful response; response schema not exhaustively captured.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "dhcp": {
+                      "type": "object",
+                      "properties": {
+                        "isStateful": {
+                          "type": "boolean"
+                        },
+                        "startAddress": {
+                          "type": "string",
+                          "format": "ipv6"
+                        },
+                        "numAddresses": {
+                          "type": "integer",
+                          "minimum": 0
+                        },
+                        "validLifetime": {
+                          "type": "integer",
+                          "minimum": 0
+                        },
+                        "advertisementLifetime": {
+                          "type": "integer",
+                          "minimum": 0
+                        },
+                        "advertisementInterval": {
+                          "type": "integer",
+                          "minimum": 0
+                        }
+                      },
+                      "additionalProperties": true
+                    }
+                  },
+                  "required": [
+                    "dhcp"
+                  ],
+                  "additionalProperties": true
+                }
+              }
+            }
+          },
+          "default": {
+            "description": "Hub API error response."
+          }
+        },
+        "security": [
+          {
+            "bearerAuth": []
+          }
+        ],
+        "x-response-schema-inferred-from-ui": true
+      },
+      "put": {
+        "operationId": "putNetworkIpv6Dhcp",
+        "summary": "PUT /network/ipv6/dhcp",
+        "tags": [
+          "network"
+        ],
+        "responses": {
+          "200": {
+            "description": "Successful response; response schema not exhaustively captured.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "additionalProperties": true
+                }
+              }
+            }
+          },
+          "default": {
+            "description": "Hub API error response."
+          }
+        },
+        "security": [
+          {
+            "bearerAuth": []
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "properties": {
+                  "dhcp": {
+                    "type": "object",
+                    "properties": {
+                      "isStateful": {
+                        "type": "boolean"
+                      }
+                    },
+                    "additionalProperties": true
+                  }
+                },
+                "required": [
+                  "dhcp"
+                ],
+                "additionalProperties": true
+              }
+            }
+          }
+        },
+        "x-schema-inferred-from-ui": true
+      }
+    },
+    "/network/ipv6/firewall": {
+      "put": {
+        "operationId": "putNetworkIpv6Firewall",
+        "summary": "PUT /network/ipv6/firewall",
+        "tags": [
+          "network"
+        ],
+        "responses": {
+          "200": {
+            "description": "Successful response; response schema not exhaustively captured.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "additionalProperties": true
+                }
+              }
+            }
+          },
+          "default": {
+            "description": "Hub API error response."
+          }
+        },
+        "security": [
+          {
+            "bearerAuth": []
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "properties": {
+                  "firewall": {
+                    "type": "object",
+                    "properties": {
+                      "enable": {
+                        "type": "boolean"
+                      },
+                      "blockFragmentedIpPackets": {
+                        "type": "boolean"
+                      },
+                      "ipFloodDetect": {
+                        "type": "boolean"
+                      },
+                      "portScanProtect": {
+                        "type": "boolean"
+                      }
+                    },
+                    "additionalProperties": true
+                  }
+                },
+                "required": [
+                  "firewall"
+                ],
+                "additionalProperties": true
+              }
+            }
+          }
+        },
+        "x-schema-inferred-from-ui": true
+      },
+      "get": {
+        "operationId": "getNetworkIpv6Firewall",
+        "summary": "GET /network/ipv6/firewall",
+        "tags": [
+          "network"
+        ],
+        "responses": {
+          "200": {
+            "description": "Successful response; response schema not exhaustively captured.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "firewall": {
+                      "type": "object",
+                      "properties": {
+                        "enable": {
+                          "type": "boolean"
+                        },
+                        "blockFragmentedIpPackets": {
+                          "type": "boolean"
+                        },
+                        "ipFloodDetect": {
+                          "type": "boolean"
+                        },
+                        "portScanProtect": {
+                          "type": "boolean"
+                        }
+                      },
+                      "additionalProperties": true
+                    }
+                  },
+                  "required": [
+                    "firewall"
+                  ],
+                  "additionalProperties": true
+                }
+              }
+            }
+          },
+          "default": {
+            "description": "Hub API error response."
+          }
+        },
+        "security": [
+          {
+            "bearerAuth": []
+          }
+        ],
+        "x-response-schema-inferred-from-ui": true
+      }
+    },
+    "/network/ipv6/info": {
+      "get": {
+        "operationId": "getNetworkIpv6Info",
+        "summary": "GET /network/ipv6/info",
+        "tags": [
+          "network"
+        ],
+        "responses": {
+          "200": {
+            "description": "Successful response; response schema not exhaustively captured.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "additionalProperties": true
+                }
+              }
+            }
+          },
+          "default": {
+            "description": "Hub API error response."
+          }
+        },
+        "security": [
+          {
+            "bearerAuth": []
+          }
+        ]
+      }
+    },
+    "/network/ipv6/ipportfilters": {
+      "get": {
+        "operationId": "getNetworkIpv6Ipportfilters",
+        "summary": "GET /network/ipv6/ipportfilters",
+        "tags": [
+          "network"
+        ],
+        "responses": {
+          "200": {
+            "description": "Successful response; response schema not exhaustively captured.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "additionalProperties": true
+                }
+              }
+            }
+          },
+          "default": {
+            "description": "Hub API error response."
+          }
+        },
+        "security": [
+          {
+            "bearerAuth": []
+          }
+        ]
+      },
+      "post": {
+        "operationId": "postNetworkIpv6Ipportfilters",
+        "summary": "POST /network/ipv6/ipportfilters",
+        "tags": [
+          "network"
+        ],
+        "responses": {
+          "200": {
+            "description": "Successful response; response schema not exhaustively captured.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "additionalProperties": true
+                }
+              }
+            }
+          },
+          "default": {
+            "description": "Hub API error response."
+          }
+        },
+        "security": [
+          {
+            "bearerAuth": []
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "properties": {
+                  "filter": {
+                    "type": "object",
+                    "properties": {
+                      "enable": {
+                        "type": "boolean"
+                      },
+                      "protocol": {
+                        "type": "string",
+                        "enum": [
+                          "all",
+                          "tcp",
+                          "udp",
+                          "tcp_udp",
+                          "icmpv6",
+                          "esp",
+                          "ah",
+                          "gre",
+                          "ipv6_encap",
+                          "ipv4_encap",
+                          "ipv6_fragment",
+                          "l2tp"
+                        ]
+                      },
+                      "sourceStartAddress": {
+                        "type": "string",
+                        "format": "ipv6"
+                      },
+                      "sourcePrefixLength": {
+                        "type": "integer",
+                        "minimum": 0,
+                        "maximum": 128
+                      },
+                      "destinationStartAddress": {
+                        "type": "string",
+                        "format": "ipv6"
+                      },
+                      "destinationPrefixLength": {
+                        "type": "integer",
+                        "minimum": 0,
+                        "maximum": 128
+                      },
+                      "sourceStartPort": {
+                        "type": "integer",
+                        "minimum": 0,
+                        "maximum": 65535
+                      },
+                      "sourceEndPort": {
+                        "type": "integer",
+                        "minimum": 0,
+                        "maximum": 65535
+                      },
+                      "destinationStartPort": {
+                        "type": "integer",
+                        "minimum": 0,
+                        "maximum": 65535
+                      },
+                      "destinationEndPort": {
+                        "type": "integer",
+                        "minimum": 0,
+                        "maximum": 65535
+                      },
+                      "allowTraffic": {
+                        "type": "boolean"
+                      }
+                    },
+                    "additionalProperties": true
+                  }
+                },
+                "required": [
+                  "filter"
+                ],
+                "additionalProperties": true
+              }
+            }
+          }
+        },
+        "x-schema-inferred-from-ui": true
+      }
+    },
+    "/network/ipv6/ipportfilters/{ruleId}": {
+      "delete": {
+        "operationId": "deleteNetworkIpv6IpportfiltersByRuleid",
+        "summary": "DELETE /network/ipv6/ipportfilters/{ruleId}",
+        "tags": [
+          "network"
+        ],
+        "responses": {
+          "200": {
+            "description": "Successful response; response schema not exhaustively captured.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "additionalProperties": true
+                }
+              }
+            }
+          },
+          "default": {
+            "description": "Hub API error response."
+          }
+        },
+        "security": [
+          {
+            "bearerAuth": []
+          }
+        ],
+        "parameters": [
+          {
+            "name": "ruleId",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "integer"
+            }
+          }
+        ]
+      },
+      "patch": {
+        "operationId": "patchNetworkIpv6IpportfiltersByRuleid",
+        "summary": "PATCH /network/ipv6/ipportfilters/{ruleId}",
+        "tags": [
+          "network"
+        ],
+        "responses": {
+          "200": {
+            "description": "Successful response; response schema not exhaustively captured.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "additionalProperties": true
+                }
+              }
+            }
+          },
+          "default": {
+            "description": "Hub API error response."
+          }
+        },
+        "security": [
+          {
+            "bearerAuth": []
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "properties": {
+                  "filter": {
+                    "type": "object",
+                    "properties": {
+                      "enable": {
+                        "type": "boolean"
+                      },
+                      "protocol": {
+                        "type": "string",
+                        "enum": [
+                          "all",
+                          "tcp",
+                          "udp",
+                          "tcp_udp",
+                          "icmpv6",
+                          "esp",
+                          "ah",
+                          "gre",
+                          "ipv6_encap",
+                          "ipv4_encap",
+                          "ipv6_fragment",
+                          "l2tp"
+                        ]
+                      },
+                      "sourceStartAddress": {
+                        "type": "string",
+                        "format": "ipv6"
+                      },
+                      "sourcePrefixLength": {
+                        "type": "integer",
+                        "minimum": 0,
+                        "maximum": 128
+                      },
+                      "destinationStartAddress": {
+                        "type": "string",
+                        "format": "ipv6"
+                      },
+                      "destinationPrefixLength": {
+                        "type": "integer",
+                        "minimum": 0,
+                        "maximum": 128
+                      },
+                      "sourceStartPort": {
+                        "type": "integer",
+                        "minimum": 0,
+                        "maximum": 65535
+                      },
+                      "sourceEndPort": {
+                        "type": "integer",
+                        "minimum": 0,
+                        "maximum": 65535
+                      },
+                      "destinationStartPort": {
+                        "type": "integer",
+                        "minimum": 0,
+                        "maximum": 65535
+                      },
+                      "destinationEndPort": {
+                        "type": "integer",
+                        "minimum": 0,
+                        "maximum": 65535
+                      },
+                      "allowTraffic": {
+                        "type": "boolean"
+                      }
+                    },
+                    "additionalProperties": true
+                  }
+                },
+                "required": [
+                  "filter"
+                ],
+                "additionalProperties": true
+              }
+            }
+          }
+        },
+        "parameters": [
+          {
+            "name": "ruleId",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "integer"
+            }
+          }
+        ],
+        "x-schema-inferred-from-ui": true
+      }
+    },
+    "/network/ledlight": {
+      "get": {
+        "operationId": "getNetworkLedlight",
+        "summary": "GET /network/ledlight",
+        "tags": [
+          "network"
+        ],
+        "responses": {
+          "200": {
+            "description": "Successful response; response schema not exhaustively captured.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "value": {
+                      "type": "object",
+                      "properties": {
+                        "automode": {
+                          "type": "string"
+                        },
+                        "brightness": {
+                          "type": "integer",
+                          "minimum": 0,
+                          "maximum": 100
+                        }
+                      },
+                      "additionalProperties": true
+                    }
+                  },
+                  "additionalProperties": true
+                }
+              }
+            }
+          },
+          "default": {
+            "description": "Hub API error response."
+          }
+        },
+        "security": [
+          {
+            "bearerAuth": []
+          }
+        ],
+        "x-response-schema-inferred-from-ui": true
+      },
+      "put": {
+        "operationId": "putNetworkLedlight",
+        "summary": "PUT /network/ledlight",
+        "tags": [
+          "network"
+        ],
+        "responses": {
+          "200": {
+            "description": "Successful response; response schema not exhaustively captured.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "additionalProperties": true
+                }
+              }
+            }
+          },
+          "default": {
+            "description": "Hub API error response."
+          }
+        },
+        "security": [
+          {
+            "bearerAuth": []
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "properties": {
+                  "automode": {
+                    "type": "boolean"
+                  },
+                  "brightness": {
+                    "type": "integer",
+                    "minimum": 0,
+                    "maximum": 100
+                  }
+                },
+                "required": [
+                  "automode",
+                  "brightness"
+                ],
+                "additionalProperties": true
+              }
+            }
+          }
+        },
+        "x-schema-inferred-from-ui": true
+      }
+    },
+    "/network/macfilters": {
+      "get": {
+        "operationId": "getNetworkMacfilters",
+        "summary": "GET /network/macfilters",
+        "tags": [
+          "network"
+        ],
+        "responses": {
+          "200": {
+            "description": "Successful response; response schema not exhaustively captured.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "additionalProperties": true
+                }
+              }
+            }
+          },
+          "default": {
+            "description": "Hub API error response."
+          }
+        },
+        "security": [
+          {
+            "bearerAuth": []
+          }
+        ]
+      },
+      "patch": {
+        "operationId": "patchNetworkMacfilters",
+        "summary": "PATCH /network/macfilters",
+        "tags": [
+          "network"
+        ],
+        "responses": {
+          "200": {
+            "description": "Successful response; response schema not exhaustively captured.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "additionalProperties": true
+                }
+              }
+            }
+          },
+          "default": {
+            "description": "Hub API error response."
+          }
+        },
+        "security": [
+          {
+            "bearerAuth": []
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "properties": {
+                  "macfilters": {
+                    "type": "object",
+                    "properties": {
+                      "time": {
+                        "type": "object",
+                        "properties": {
+                          "blockedHours": {
+                            "type": [
+                              "integer",
+                              "null"
+                            ]
+                          }
+                        },
+                        "additionalProperties": true
+                      }
+                    },
+                    "additionalProperties": true
+                  }
+                },
+                "required": [
+                  "macfilters"
+                ],
+                "additionalProperties": true
+              }
+            }
+          }
+        },
+        "x-schema-inferred-from-ui": true
+      }
+    },
+    "/network/macfilters/{macAddress}": {
+      "put": {
+        "operationId": "putNetworkMacfiltersByMacaddress",
+        "summary": "PUT /network/macfilters/{macAddress}",
+        "tags": [
+          "network"
+        ],
+        "responses": {
+          "200": {
+            "description": "Successful response; response schema not exhaustively captured.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "additionalProperties": true
+                }
+              }
+            }
+          },
+          "default": {
+            "description": "Hub API error response."
+          }
+        },
+        "security": [
+          {
+            "bearerAuth": []
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "properties": {
+                  "filter": {
+                    "type": "object",
+                    "properties": {
+                      "hostname": {
+                        "type": "string"
+                      },
+                      "enable": {
+                        "type": "boolean"
+                      }
+                    },
+                    "required": [
+                      "hostname",
+                      "enable"
+                    ],
+                    "additionalProperties": true
+                  }
+                },
+                "required": [
+                  "filter"
+                ],
+                "additionalProperties": true
+              }
+            }
+          }
+        },
+        "parameters": [
+          {
+            "name": "macAddress",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "x-schema-inferred-from-ui": true
+      },
+      "delete": {
+        "operationId": "deleteNetworkMacfiltersByMacaddress",
+        "summary": "DELETE /network/macfilters/{macAddress}",
+        "tags": [
+          "network"
+        ],
+        "responses": {
+          "200": {
+            "description": "Successful response; response schema not exhaustively captured.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "additionalProperties": true
+                }
+              }
+            }
+          },
+          "default": {
+            "description": "Hub API error response."
+          }
+        },
+        "security": [
+          {
+            "bearerAuth": []
+          }
+        ],
+        "parameters": [
+          {
+            "name": "macAddress",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ]
+      }
+    },
+    "/network/mbu": {
+      "get": {
+        "operationId": "getNetworkMbu",
+        "summary": "GET /network/mbu",
+        "tags": [
+          "network"
+        ],
+        "responses": {
+          "200": {
+            "description": "Successful response; response schema not exhaustively captured.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "additionalProperties": true
+                }
+              }
+            }
+          },
+          "default": {
+            "description": "Hub API error response."
+          }
+        },
+        "security": [
+          {
+            "bearerAuth": []
+          }
+        ]
+      }
+    },
+    "/network/portforwarding": {
+      "get": {
+        "operationId": "getNetworkPortforwarding",
+        "summary": "GET /network/portforwarding",
+        "tags": [
+          "network"
+        ],
+        "responses": {
+          "200": {
+            "description": "Successful response; response schema not exhaustively captured.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "portforwarding": {
+                      "type": "object",
+                      "properties": {
+                        "rules": {
+                          "type": "array",
+                          "items": {
+                            "type": "object",
+                            "properties": {
+                              "id": {
+                                "type": "integer"
+                              },
+                              "rule": {
+                                "type": "object",
+                                "properties": {
+                                  "localAddress": {
+                                    "type": "string",
+                                    "format": "ipv4"
+                                  },
+                                  "localStartPort": {
+                                    "type": "integer",
+                                    "minimum": 1,
+                                    "maximum": 65535
+                                  },
+                                  "localEndPort": {
+                                    "type": "integer",
+                                    "minimum": 1,
+                                    "maximum": 65535
+                                  },
+                                  "externalStartPort": {
+                                    "type": "integer",
+                                    "minimum": 1,
+                                    "maximum": 65535
+                                  },
+                                  "externalEndPort": {
+                                    "type": "integer",
+                                    "minimum": 1,
+                                    "maximum": 65535
+                                  },
+                                  "protocol": {
+                                    "type": "string",
+                                    "enum": [
+                                      "tcp",
+                                      "udp",
+                                      "tcp_udp"
+                                    ]
+                                  },
+                                  "enable": {
+                                    "type": "boolean"
+                                  }
+                                },
+                                "additionalProperties": true
+                              }
+                            },
+                            "additionalProperties": true
+                          }
+                        }
+                      },
+                      "additionalProperties": true
+                    }
+                  },
+                  "additionalProperties": true
+                }
+              }
+            }
+          },
+          "default": {
+            "description": "Hub API error response."
+          }
+        },
+        "security": [
+          {
+            "bearerAuth": []
+          }
+        ],
+        "x-response-schema-inferred-from-ui": true
+      },
+      "post": {
+        "operationId": "postNetworkPortforwarding",
+        "summary": "POST /network/portforwarding",
+        "tags": [
+          "network"
+        ],
+        "responses": {
+          "200": {
+            "description": "Successful response; response schema not exhaustively captured.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "additionalProperties": true
+                }
+              }
+            }
+          },
+          "default": {
+            "description": "Hub API error response."
+          }
+        },
+        "security": [
+          {
+            "bearerAuth": []
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "properties": {
+                  "rule": {
+                    "type": "object",
+                    "properties": {
+                      "localAddress": {
+                        "type": "string",
+                        "format": "ipv4"
+                      },
+                      "localStartPort": {
+                        "type": "integer",
+                        "minimum": 1,
+                        "maximum": 65535
+                      },
+                      "localEndPort": {
+                        "type": "integer",
+                        "minimum": 1,
+                        "maximum": 65535
+                      },
+                      "externalStartPort": {
+                        "type": "integer",
+                        "minimum": 1,
+                        "maximum": 65535
+                      },
+                      "externalEndPort": {
+                        "type": "integer",
+                        "minimum": 1,
+                        "maximum": 65535
+                      },
+                      "protocol": {
+                        "type": "string",
+                        "enum": [
+                          "tcp",
+                          "udp",
+                          "tcp_udp"
+                        ]
+                      },
+                      "enable": {
+                        "type": "boolean"
+                      }
+                    },
+                    "additionalProperties": true
+                  }
+                },
+                "required": [
+                  "rule"
+                ],
+                "additionalProperties": true
+              }
+            }
+          }
+        },
+        "x-schema-inferred-from-ui": true
+      }
+    },
+    "/network/portforwarding/{ruleId}": {
+      "delete": {
+        "operationId": "deleteNetworkPortforwardingByRuleid",
+        "summary": "DELETE /network/portforwarding/{ruleId}",
+        "tags": [
+          "network"
+        ],
+        "responses": {
+          "200": {
+            "description": "Successful response; response schema not exhaustively captured.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "additionalProperties": true
+                }
+              }
+            }
+          },
+          "default": {
+            "description": "Hub API error response."
+          }
+        },
+        "security": [
+          {
+            "bearerAuth": []
+          }
+        ],
+        "parameters": [
+          {
+            "name": "ruleId",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "integer"
+            }
+          }
+        ]
+      }
+    },
+    "/network/porttriggers": {
+      "get": {
+        "operationId": "getNetworkPorttriggers",
+        "summary": "GET /network/porttriggers",
+        "tags": [
+          "network"
+        ],
+        "responses": {
+          "200": {
+            "description": "Successful response; response schema not exhaustively captured.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "porttriggers": {
+                      "type": "object",
+                      "properties": {
+                        "rules": {
+                          "type": "array",
+                          "items": {
+                            "type": "object",
+                            "properties": {
+                              "id": {
+                                "type": "integer"
+                              },
+                              "rule": {
+                                "type": "object",
+                                "properties": {
+                                  "enable": {
+                                    "type": "boolean"
+                                  },
+                                  "protocol": {
+                                    "type": "string",
+                                    "enum": [
+                                      "all",
+                                      "tcp",
+                                      "udp",
+                                      "tcp_udp"
+                                    ]
+                                  },
+                                  "startPort": {
+                                    "type": "integer",
+                                    "minimum": 1,
+                                    "maximum": 65535
+                                  },
+                                  "endPort": {
+                                    "type": "integer",
+                                    "minimum": 1,
+                                    "maximum": 65535
+                                  },
+                                  "forwardStartPort": {
+                                    "type": "integer",
+                                    "minimum": 1,
+                                    "maximum": 65535
+                                  },
+                                  "forwardEndPort": {
+                                    "type": "integer",
+                                    "minimum": 1,
+                                    "maximum": 65535
+                                  },
+                                  "forwardProtocol": {
+                                    "type": "string",
+                                    "enum": [
+                                      "all",
+                                      "tcp",
+                                      "udp",
+                                      "tcp_udp"
+                                    ]
+                                  }
+                                },
+                                "additionalProperties": true
+                              }
+                            },
+                            "additionalProperties": true
+                          }
+                        }
+                      },
+                      "additionalProperties": true
+                    }
+                  },
+                  "additionalProperties": true
+                }
+              }
+            }
+          },
+          "default": {
+            "description": "Hub API error response."
+          }
+        },
+        "security": [
+          {
+            "bearerAuth": []
+          }
+        ],
+        "x-response-schema-inferred-from-ui": true
+      },
+      "post": {
+        "operationId": "postNetworkPorttriggers",
+        "summary": "POST /network/porttriggers",
+        "tags": [
+          "network"
+        ],
+        "security": [
+          {
+            "bearerAuth": []
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "properties": {
+                  "rule": {
+                    "type": "object",
+                    "properties": {
+                      "enable": {
+                        "type": "boolean"
+                      },
+                      "protocol": {
+                        "type": "string",
+                        "enum": [
+                          "all",
+                          "tcp",
+                          "udp",
+                          "tcp_udp"
+                        ]
+                      },
+                      "startPort": {
+                        "type": "integer",
+                        "minimum": 1,
+                        "maximum": 65535
+                      },
+                      "endPort": {
+                        "type": "integer",
+                        "minimum": 1,
+                        "maximum": 65535
+                      },
+                      "forwardStartPort": {
+                        "type": "integer",
+                        "minimum": 1,
+                        "maximum": 65535
+                      },
+                      "forwardEndPort": {
+                        "type": "integer",
+                        "minimum": 1,
+                        "maximum": 65535
+                      },
+                      "forwardProtocol": {
+                        "type": "string",
+                        "enum": [
+                          "all",
+                          "tcp",
+                          "udp",
+                          "tcp_udp"
+                        ]
+                      }
+                    },
+                    "additionalProperties": true
+                  }
+                },
+                "required": [
+                  "rule"
+                ],
+                "additionalProperties": true
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "Successful response; response schema not exhaustively captured.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "additionalProperties": true
+                }
+              }
+            }
+          },
+          "default": {
+            "description": "Hub API error response."
+          }
+        },
+        "x-schema-inferred-from-ui": true
+      }
+    },
+    "/network/porttriggers/{id}": {
+      "delete": {
+        "operationId": "deleteNetworkPorttriggersById",
+        "summary": "DELETE /network/porttriggers/{id}",
+        "tags": [
+          "network"
+        ],
+        "responses": {
+          "200": {
+            "description": "Successful response; response schema not exhaustively captured.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "additionalProperties": true
+                }
+              }
+            }
+          },
+          "default": {
+            "description": "Hub API error response."
+          }
+        },
+        "security": [
+          {
+            "bearerAuth": []
+          }
+        ],
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "integer"
+            }
+          }
+        ]
+      },
+      "patch": {
+        "operationId": "patchNetworkPorttriggersById",
+        "summary": "PATCH /network/porttriggers/{id}",
+        "tags": [
+          "network"
+        ],
+        "responses": {
+          "200": {
+            "description": "Successful response; response schema not exhaustively captured.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "additionalProperties": true
+                }
+              }
+            }
+          },
+          "default": {
+            "description": "Hub API error response."
+          }
+        },
+        "security": [
+          {
+            "bearerAuth": []
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "properties": {
+                  "rule": {
+                    "type": "object",
+                    "properties": {
+                      "enable": {
+                        "type": "boolean"
+                      },
+                      "protocol": {
+                        "type": "string",
+                        "enum": [
+                          "all",
+                          "tcp",
+                          "udp",
+                          "tcp_udp"
+                        ]
+                      },
+                      "startPort": {
+                        "type": "integer",
+                        "minimum": 1,
+                        "maximum": 65535
+                      },
+                      "endPort": {
+                        "type": "integer",
+                        "minimum": 1,
+                        "maximum": 65535
+                      },
+                      "forwardStartPort": {
+                        "type": "integer",
+                        "minimum": 1,
+                        "maximum": 65535
+                      },
+                      "forwardEndPort": {
+                        "type": "integer",
+                        "minimum": 1,
+                        "maximum": 65535
+                      },
+                      "forwardProtocol": {
+                        "type": "string",
+                        "enum": [
+                          "all",
+                          "tcp",
+                          "udp",
+                          "tcp_udp"
+                        ]
+                      }
+                    },
+                    "additionalProperties": true
+                  }
+                },
+                "required": [
+                  "rule"
+                ],
+                "additionalProperties": true
+              }
+            }
+          }
+        },
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "integer"
+            }
+          }
+        ],
+        "x-schema-inferred-from-ui": true
+      }
+    },
+    "/network/reservedipaddresses": {
+      "get": {
+        "operationId": "getNetworkReservedipaddresses",
+        "summary": "GET /network/reservedipaddresses",
+        "tags": [
+          "network"
+        ],
+        "responses": {
+          "200": {
+            "description": "Successful response; response schema not exhaustively captured.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "reservedipaddresses": {
+                      "type": "object",
+                      "properties": {
+                        "rules": {
+                          "type": "array",
+                          "items": {
+                            "type": "object",
+                            "properties": {
+                              "macAddress": {
+                                "type": "string"
+                              },
+                              "ipAddress": {
+                                "type": "string",
+                                "format": "ipv4"
+                              }
+                            },
+                            "additionalProperties": true
+                          }
+                        }
+                      },
+                      "additionalProperties": true
+                    }
+                  },
+                  "additionalProperties": true
+                }
+              }
+            }
+          },
+          "default": {
+            "description": "Hub API error response."
+          }
+        },
+        "security": [
+          {
+            "bearerAuth": []
+          }
+        ],
+        "x-response-schema-inferred-from-ui": true
+      },
+      "put": {
+        "operationId": "putNetworkReservedipaddresses",
+        "summary": "PUT /network/reservedipaddresses",
+        "tags": [
+          "network"
+        ],
+        "responses": {
+          "200": {
+            "description": "Successful response; response schema not exhaustively captured.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "additionalProperties": true
+                }
+              }
+            }
+          },
+          "default": {
+            "description": "Hub API error response."
+          }
+        },
+        "security": [
+          {
+            "bearerAuth": []
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "properties": {
+                  "rule": {
+                    "type": "object",
+                    "properties": {
+                      "macAddress": {
+                        "type": "string",
+                        "pattern": "^([0-9A-Fa-f]{2}:){5}[0-9A-Fa-f]{2}$"
+                      },
+                      "ipAddress": {
+                        "type": "string",
+                        "format": "ipv4"
+                      }
+                    },
+                    "required": [
+                      "macAddress",
+                      "ipAddress"
+                    ],
+                    "additionalProperties": true
+                  }
+                },
+                "required": [
+                  "rule"
+                ],
+                "additionalProperties": true
+              }
+            }
+          }
+        },
+        "x-schema-inferred-from-ui": true
+      }
+    },
+    "/network/reservedipaddresses/{mac}": {
+      "delete": {
+        "operationId": "deleteNetworkReservedipaddressesByMac",
+        "summary": "DELETE /network/reservedipaddresses/{mac}",
+        "tags": [
+          "network"
+        ],
+        "responses": {
+          "200": {
+            "description": "Successful response; response schema not exhaustively captured.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "additionalProperties": true
+                }
+              }
+            }
+          },
+          "default": {
+            "description": "Hub API error response."
+          }
+        },
+        "security": [
+          {
+            "bearerAuth": []
+          }
+        ],
+        "parameters": [
+          {
+            "name": "mac",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ]
+      }
+    },
+    "/network/staticip": {
+      "get": {
+        "operationId": "getNetworkStaticip",
+        "summary": "GET /network/staticip",
+        "tags": [
+          "network"
+        ],
+        "responses": {
+          "200": {
+            "description": "Successful response; response schema not exhaustively captured.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "additionalProperties": true
+                }
+              }
+            }
+          },
+          "default": {
+            "description": "Hub API error response."
+          }
+        },
+        "security": [
+          {
+            "bearerAuth": []
+          }
+        ]
+      }
+    },
+    "/network/upnp": {
+      "get": {
+        "operationId": "getNetworkUpnp",
+        "summary": "GET /network/upnp",
+        "tags": [
+          "network"
+        ],
+        "responses": {
+          "200": {
+            "description": "Successful response; response schema not exhaustively captured.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "upnp": {
+                      "type": "object",
+                      "properties": {
+                        "enable": {
+                          "type": "boolean"
+                        }
+                      },
+                      "additionalProperties": true
+                    }
+                  },
+                  "required": [
+                    "upnp"
+                  ],
+                  "additionalProperties": true
+                }
+              }
+            }
+          },
+          "default": {
+            "description": "Hub API error response."
+          }
+        },
+        "security": [
+          {
+            "bearerAuth": []
+          }
+        ],
+        "x-response-schema-inferred-from-ui": true
+      },
+      "put": {
+        "operationId": "putNetworkUpnp",
+        "summary": "PUT /network/upnp",
+        "tags": [
+          "network"
+        ],
+        "responses": {
+          "200": {
+            "description": "Successful response; response schema not exhaustively captured.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "additionalProperties": true
+                }
+              }
+            }
+          },
+          "default": {
+            "description": "Hub API error response."
+          }
+        },
+        "security": [
+          {
+            "bearerAuth": []
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "properties": {
+                  "upnp": {
+                    "type": "object",
+                    "properties": {
+                      "enable": {
+                        "type": "boolean"
+                      }
+                    },
+                    "additionalProperties": true
+                  }
+                },
+                "required": [
+                  "upnp"
+                ],
+                "additionalProperties": true
+              }
+            }
+          }
+        },
+        "x-schema-inferred-from-ui": true
+      }
+    },
+    "/network/vmb": {
+      "get": {
+        "operationId": "getNetworkVmb",
+        "summary": "GET /network/vmb",
+        "tags": [
+          "network"
+        ],
+        "responses": {
+          "200": {
+            "description": "Successful response; response schema not exhaustively captured.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "additionalProperties": true
+                }
+              }
+            }
+          },
+          "default": {
+            "description": "Hub API error response."
+          }
+        },
+        "security": [
+          {
+            "bearerAuth": []
+          }
+        ]
+      },
+      "put": {
+        "operationId": "putNetworkVmb",
+        "summary": "PUT /network/vmb",
+        "tags": [
+          "network"
+        ],
+        "responses": {
+          "200": {
+            "description": "Successful response; response schema not exhaustively captured.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "additionalProperties": true
+                }
+              }
+            }
+          },
+          "default": {
+            "description": "Hub API error response."
+          }
+        },
+        "security": [
+          {
+            "bearerAuth": []
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "properties": {
+                  "vmb": {
+                    "type": "object",
+                    "properties": {
+                      "username": {
+                        "type": "string"
+                      },
+                      "password": {
+                        "type": "string"
+                      },
+                      "subnetMask": {
+                        "type": "string",
+                        "format": "ipv4"
+                      },
+                      "enable": {
+                        "type": "boolean"
+                      }
+                    },
+                    "additionalProperties": true
+                  }
+                },
+                "required": [
+                  "vmb"
+                ],
+                "additionalProperties": true
+              }
+            }
+          }
+        },
+        "x-schema-inferred-from-ui": true
+      }
+    },
+    "/pon/configuration": {
+      "get": {
+        "operationId": "getPonConfiguration",
+        "summary": "GET /pon/configuration",
+        "tags": [
+          "pon"
+        ],
+        "responses": {
+          "200": {
+            "description": "Successful response; response schema not exhaustively captured.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "additionalProperties": true
+                }
+              }
+            }
+          },
+          "default": {
+            "description": "Hub API error response."
+          }
+        },
+        "security": [
+          {
+            "bearerAuth": []
+          }
+        ]
+      }
+    },
+    "/pon/eventlog": {
+      "get": {
+        "operationId": "getPonEventlog",
+        "summary": "GET /pon/eventlog",
+        "tags": [
+          "pon"
+        ],
+        "responses": {
+          "200": {
+            "description": "Successful response; response schema not exhaustively captured.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "additionalProperties": true
+                }
+              }
+            }
+          },
+          "default": {
+            "description": "Hub API error response."
+          }
+        },
+        "security": [
+          {
+            "bearerAuth": []
+          }
+        ]
+      }
+    },
+    "/pon/state": {
+      "get": {
+        "operationId": "getPonState",
+        "summary": "GET /pon/state",
+        "tags": [
+          "pon"
+        ],
+        "responses": {
+          "200": {
+            "description": "Successful response; response schema not exhaustively captured.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "additionalProperties": true
+                }
+              }
+            }
+          },
+          "default": {
+            "description": "Hub API error response."
+          }
+        },
+        "security": [
+          {
+            "bearerAuth": []
+          }
+        ]
+      }
+    },
+    "/pon/staticip": {
+      "get": {
+        "operationId": "getPonStaticip",
+        "summary": "GET /pon/staticip",
+        "tags": [
+          "pon"
+        ],
+        "responses": {
+          "200": {
+            "description": "Successful response; response schema not exhaustively captured.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "additionalProperties": true
+                }
+              }
+            }
+          },
+          "default": {
+            "description": "Hub API error response."
+          }
+        },
+        "security": [
+          {
+            "bearerAuth": []
+          }
+        ]
+      }
+    },
+    "/pon/status": {
+      "get": {
+        "operationId": "getPonStatus",
+        "summary": "GET /pon/status",
+        "tags": [
+          "pon"
+        ],
+        "responses": {
+          "200": {
+            "description": "Successful response; response schema not exhaustively captured.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "additionalProperties": true
+                }
+              }
+            }
+          },
+          "default": {
+            "description": "Hub API error response."
+          }
+        },
+        "security": [
+          {
+            "bearerAuth": []
+          }
+        ]
+      }
+    },
+    "/system/diagnostics/ping/job/{jobId}": {
+      "get": {
+        "operationId": "getSystemDiagnosticsPingJobByJobid",
+        "summary": "GET /system/diagnostics/ping/job/{jobId}",
+        "tags": [
+          "system"
+        ],
+        "responses": {
+          "200": {
+            "description": "Successful response; response schema not exhaustively captured.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "additionalProperties": true
+                }
+              }
+            }
+          },
+          "default": {
+            "description": "Hub API error response."
+          }
+        },
+        "security": [
+          {
+            "bearerAuth": []
+          }
+        ],
+        "parameters": [
+          {
+            "name": "jobId",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "integer"
+            }
+          }
+        ]
+      },
+      "delete": {
+        "operationId": "deleteSystemDiagnosticsPingJobByJobid",
+        "summary": "DELETE /system/diagnostics/ping/job/{jobId}",
+        "tags": [
+          "system"
+        ],
+        "responses": {
+          "200": {
+            "description": "Successful response; response schema not exhaustively captured.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "additionalProperties": true
+                }
+              }
+            }
+          },
+          "default": {
+            "description": "Hub API error response."
+          }
+        },
+        "security": [
+          {
+            "bearerAuth": []
+          }
+        ],
+        "parameters": [
+          {
+            "name": "jobId",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "integer"
+            }
+          }
+        ]
+      }
+    },
+    "/system/diagnostics/ping/jobs": {
+      "post": {
+        "operationId": "postSystemDiagnosticsPingJobs",
+        "summary": "POST /system/diagnostics/ping/jobs",
+        "tags": [
+          "system"
+        ],
+        "responses": {
+          "200": {
+            "description": "Successful response; response schema not exhaustively captured.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "additionalProperties": true
+                }
+              }
+            }
+          },
+          "default": {
+            "description": "Hub API error response."
+          }
+        },
+        "security": [
+          {
+            "bearerAuth": []
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "properties": {
+                  "pingJob": {
+                    "type": "object",
+                    "properties": {
+                      "parameters": {
+                        "type": "object",
+                        "properties": {
+                          "host": {
+                            "type": "string"
+                          },
+                          "numberOfPings": {
+                            "type": "integer",
+                            "minimum": 1
+                          },
+                          "dataBlockSize": {
+                            "type": "integer",
+                            "minimum": 1
+                          }
+                        },
+                        "required": [
+                          "host",
+                          "numberOfPings",
+                          "dataBlockSize"
+                        ],
+                        "additionalProperties": true
+                      }
+                    },
+                    "required": [
+                      "parameters"
+                    ],
+                    "additionalProperties": true
+                  }
+                },
+                "required": [
+                  "pingJob"
+                ],
+                "additionalProperties": true
+              }
+            }
+          }
+        },
+        "x-schema-inferred-from-ui": true
+      }
+    },
+    "/system/diagnostics/traceroute/job/{jobId}": {
+      "delete": {
+        "operationId": "deleteSystemDiagnosticsTracerouteJobByJobid",
+        "summary": "DELETE /system/diagnostics/traceroute/job/{jobId}",
+        "tags": [
+          "system"
+        ],
+        "responses": {
+          "200": {
+            "description": "Successful response; response schema not exhaustively captured.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "additionalProperties": true
+                }
+              }
+            }
+          },
+          "default": {
+            "description": "Hub API error response."
+          }
+        },
+        "security": [
+          {
+            "bearerAuth": []
+          }
+        ],
+        "parameters": [
+          {
+            "name": "jobId",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "integer"
+            }
+          }
+        ]
+      },
+      "get": {
+        "operationId": "getSystemDiagnosticsTracerouteJobByJobid",
+        "summary": "GET /system/diagnostics/traceroute/job/{jobId}",
+        "tags": [
+          "system"
+        ],
+        "responses": {
+          "200": {
+            "description": "Successful response; response schema not exhaustively captured.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "additionalProperties": true
+                }
+              }
+            }
+          },
+          "default": {
+            "description": "Hub API error response."
+          }
+        },
+        "security": [
+          {
+            "bearerAuth": []
+          }
+        ],
+        "parameters": [
+          {
+            "name": "jobId",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "integer"
+            }
+          }
+        ]
+      }
+    },
+    "/system/diagnostics/traceroute/jobs": {
+      "get": {
+        "operationId": "getSystemDiagnosticsTracerouteJobs",
+        "summary": "GET /system/diagnostics/traceroute/jobs",
+        "tags": [
+          "system"
+        ],
+        "responses": {
+          "200": {
+            "description": "Successful response; response schema not exhaustively captured.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "additionalProperties": true
+                }
+              }
+            }
+          },
+          "default": {
+            "description": "Hub API error response."
+          }
+        },
+        "security": [
+          {
+            "bearerAuth": []
+          }
+        ],
+        "parameters": [
+          {
+            "name": "stateOnly",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "boolean"
+            },
+            "description": "The UI polls with stateOnly=true."
+          }
+        ]
+      },
+      "post": {
+        "operationId": "postSystemDiagnosticsTracerouteJobs",
+        "summary": "POST /system/diagnostics/traceroute/jobs",
+        "tags": [
+          "system"
+        ],
+        "responses": {
+          "200": {
+            "description": "Successful response; response schema not exhaustively captured.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "additionalProperties": true
+                }
+              }
+            }
+          },
+          "default": {
+            "description": "Hub API error response."
+          }
+        },
+        "security": [
+          {
+            "bearerAuth": []
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "properties": {
+                  "traceRouteJob": {
+                    "type": "object",
+                    "properties": {
+                      "parameters": {
+                        "type": "object",
+                        "properties": {
+                          "host": {
+                            "type": "string"
+                          },
+                          "maxHopCount": {
+                            "type": "integer",
+                            "minimum": 1
+                          },
+                          "port": {
+                            "type": "integer",
+                            "minimum": 1,
+                            "maximum": 65535
+                          }
+                        },
+                        "required": [
+                          "host",
+                          "maxHopCount",
+                          "port"
+                        ],
+                        "additionalProperties": true
+                      }
+                    },
+                    "required": [
+                      "parameters"
+                    ],
+                    "additionalProperties": true
+                  }
+                },
+                "required": [
+                  "traceRouteJob"
+                ],
+                "additionalProperties": true
+              }
+            }
+          }
+        },
+        "x-schema-inferred-from-ui": true
+      }
+    },
+    "/system/factoryreset": {
+      "post": {
+        "operationId": "postSystemFactoryreset",
+        "summary": "POST /system/factoryreset",
+        "tags": [
+          "system"
+        ],
+        "responses": {
+          "200": {
+            "description": "Successful response; response schema not exhaustively captured.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "additionalProperties": true
+                }
+              }
+            }
+          },
+          "default": {
+            "description": "Hub API error response."
+          }
+        },
+        "security": [
+          {
+            "bearerAuth": []
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "properties": {
+                  "factoryReset": {
+                    "type": "object",
+                    "properties": {
+                      "enable": {
+                        "type": "boolean"
+                      }
+                    },
+                    "required": [
+                      "enable"
+                    ],
+                    "additionalProperties": true
+                  }
+                },
+                "required": [
+                  "factoryReset"
+                ],
+                "additionalProperties": true
+              }
+            }
+          }
+        },
+        "x-schema-inferred-from-ui": true
+      }
+    },
+    "/system/firstinstall": {
+      "get": {
+        "operationId": "getSystemFirstinstall",
+        "summary": "GET /system/firstinstall",
+        "tags": [
+          "system"
+        ],
+        "responses": {
+          "200": {
+            "description": "Successful response; response schema not exhaustively captured.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "additionalProperties": true
+                }
+              }
+            }
+          },
+          "default": {
+            "description": "Hub API error response."
+          }
+        },
+        "security": [
+          {
+            "bearerAuth": []
+          }
+        ]
+      },
+      "put": {
+        "operationId": "putSystemFirstinstall",
+        "summary": "PUT /system/firstinstall",
+        "tags": [
+          "system"
+        ],
+        "responses": {
+          "200": {
+            "description": "Successful response; response schema not exhaustively captured.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "additionalProperties": true
+                }
+              }
+            }
+          },
+          "default": {
+            "description": "Hub API error response."
+          }
+        },
+        "security": [
+          {
+            "bearerAuth": []
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "properties": {
+                  "firstInstall": {
+                    "type": "object",
+                    "properties": {
+                      "complete": {
+                        "type": "boolean"
+                      }
+                    },
+                    "required": [
+                      "complete"
+                    ],
+                    "additionalProperties": true
+                  }
+                },
+                "required": [
+                  "firstInstall"
+                ],
+                "additionalProperties": true
+              }
+            }
+          }
+        },
+        "x-schema-inferred-from-ui": true
+      }
+    },
+    "/system/gateway/provisioning": {
+      "get": {
+        "operationId": "getSystemGatewayProvisioning",
+        "summary": "GET /system/gateway/provisioning",
+        "tags": [
+          "system"
+        ],
+        "responses": {
+          "200": {
+            "description": "Successful response; response schema not exhaustively captured.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "additionalProperties": true
+                }
+              }
+            }
+          },
+          "default": {
+            "description": "Hub API error response."
+          }
+        },
+        "security": [
+          {
+            "bearerAuth": []
+          }
+        ]
+      }
+    },
+    "/system/info": {
+      "get": {
+        "operationId": "getSystemInfo",
+        "summary": "GET /system/info",
+        "tags": [
+          "system"
+        ],
+        "responses": {
+          "200": {
+            "description": "Successful response; response schema not exhaustively captured.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "additionalProperties": true
+                }
+              }
+            }
+          },
+          "default": {
+            "description": "Hub API error response."
+          }
+        },
+        "security": [
+          {
+            "bearerAuth": []
+          }
+        ]
+      }
+    },
+    "/system/info_": {
+      "get": {
+        "operationId": "getSystemInfoLegacyVariant",
+        "summary": "GET /system/info_",
+        "tags": [
+          "system"
+        ],
+        "responses": {
+          "200": {
+            "description": "Successful response; response schema not exhaustively captured.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "additionalProperties": true
+                }
+              }
+            }
+          },
+          "default": {
+            "description": "Hub API error response."
+          }
+        },
+        "security": [
+          {
+            "bearerAuth": []
+          }
+        ]
+      }
+    },
+    "/system/languages": {
+      "get": {
+        "operationId": "getSystemLanguages",
+        "summary": "GET /system/languages",
+        "tags": [
+          "system"
+        ],
+        "responses": {
+          "200": {
+            "description": "Successful response; response schema not exhaustively captured.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "additionalProperties": true
+                }
+              }
+            }
+          },
+          "default": {
+            "description": "Hub API error response."
+          }
+        },
+        "security": [
+          {
+            "bearerAuth": []
+          }
+        ]
+      }
+    },
+    "/system/localization": {
+      "get": {
+        "operationId": "getSystemLocalization",
+        "summary": "GET /system/localization",
+        "tags": [
+          "system"
+        ],
+        "responses": {
+          "200": {
+            "description": "Successful response; response schema not exhaustively captured.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "additionalProperties": true
+                }
+              }
+            }
+          },
+          "default": {
+            "description": "Hub API error response."
+          }
+        },
+        "security": [
+          {
+            "bearerAuth": []
+          }
+        ]
+      }
+    },
+    "/system/modemmode": {
+      "get": {
+        "operationId": "getSystemModemmode",
+        "summary": "GET /system/modemmode",
+        "tags": [
+          "system"
+        ],
+        "responses": {
+          "200": {
+            "description": "Successful response; response schema not exhaustively captured.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "additionalProperties": true
+                }
+              }
+            }
+          },
+          "default": {
+            "description": "Hub API error response."
+          }
+        },
+        "security": [
+          {
+            "bearerAuth": []
+          }
+        ]
+      },
+      "put": {
+        "operationId": "putSystemModemmode",
+        "summary": "PUT /system/modemmode",
+        "tags": [
+          "system"
+        ],
+        "responses": {
+          "200": {
+            "description": "Successful response; response schema not exhaustively captured.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "additionalProperties": true
+                }
+              }
+            }
+          },
+          "default": {
+            "description": "Hub API error response."
+          }
+        },
+        "security": [
+          {
+            "bearerAuth": []
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "properties": {
+                  "modemmode": {
+                    "type": "object",
+                    "properties": {
+                      "enable": {
+                        "type": "boolean"
+                      }
+                    },
+                    "required": [
+                      "enable"
+                    ],
+                    "additionalProperties": true
+                  }
+                },
+                "required": [
+                  "modemmode"
+                ],
+                "additionalProperties": true
+              }
+            }
+          }
+        },
+        "x-schema-inferred-from-ui": true
+      }
+    },
+    "/system/reboot": {
+      "post": {
+        "operationId": "postSystemReboot",
+        "summary": "POST /system/reboot",
+        "tags": [
+          "system"
+        ],
+        "responses": {
+          "200": {
+            "description": "Successful response; response schema not exhaustively captured.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "additionalProperties": true
+                }
+              }
+            }
+          },
+          "default": {
+            "description": "Hub API error response."
+          }
+        },
+        "security": [
+          {
+            "bearerAuth": []
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "properties": {
+                  "reboot": {
+                    "type": "object",
+                    "properties": {
+                      "enable": {
+                        "type": "boolean"
+                      },
+                      "reason": {
+                        "type": "string"
+                      }
+                    },
+                    "required": [
+                      "enable"
+                    ],
+                    "additionalProperties": true
+                  }
+                },
+                "required": [
+                  "reboot"
+                ],
+                "additionalProperties": true
+              }
+            }
+          }
+        },
+        "x-schema-inferred-from-ui": true
+      }
+    },
+    "/system/softwareupdate": {
+      "get": {
+        "operationId": "getSystemSoftwareupdate",
+        "summary": "GET /system/softwareupdate",
+        "tags": [
+          "system"
+        ],
+        "responses": {
+          "200": {
+            "description": "Successful response; response schema not exhaustively captured.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "additionalProperties": true
+                }
+              }
+            }
+          },
+          "default": {
+            "description": "Hub API error response."
+          }
+        },
+        "security": [
+          {
+            "bearerAuth": []
+          }
+        ]
+      }
+    },
+    "/system/ui/cloudui": {
+      "get": {
+        "operationId": "getSystemUiCloudui",
+        "summary": "GET /system/ui/cloudui",
+        "tags": [
+          "system"
+        ],
+        "responses": {
+          "200": {
+            "description": "Successful response; response schema not exhaustively captured.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "additionalProperties": true
+                }
+              }
+            }
+          },
+          "default": {
+            "description": "Hub API error response."
+          }
+        },
+        "security": [
+          {
+            "bearerAuth": []
+          }
+        ]
+      }
+    },
+    "/system/ui/defaults": {
+      "get": {
+        "operationId": "getSystemUiDefaults",
+        "summary": "GET /system/ui/defaults",
+        "tags": [
+          "system"
+        ],
+        "responses": {
+          "200": {
+            "description": "Successful response; response schema not exhaustively captured.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "additionalProperties": true
+                }
+              }
+            }
+          },
+          "default": {
+            "description": "Hub API error response."
+          }
+        },
+        "security": [
+          {
+            "bearerAuth": []
+          }
+        ]
+      }
+    },
+    "/system/ui/screens": {
+      "get": {
+        "operationId": "getSystemUiScreens",
+        "summary": "GET /system/ui/screens",
+        "tags": [
+          "system"
+        ],
+        "responses": {
+          "200": {
+            "description": "Successful response; response schema not exhaustively captured.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "additionalProperties": true
+                }
+              }
+            }
+          },
+          "default": {
+            "description": "Hub API error response."
+          }
+        },
+        "security": [
+          {
+            "bearerAuth": []
+          }
+        ]
+      }
+    },
+    "/user/login": {
+      "get": {
+        "operationId": "getUserLogin",
+        "summary": "GET /user/login",
+        "tags": [
+          "user"
+        ],
+        "responses": {
+          "200": {
+            "description": "Successful response; response schema not exhaustively captured.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "loginDetails": {
+                      "type": "object",
+                      "properties": {
+                        "numberOfContiguousFailures": {
+                          "type": "string"
+                        },
+                        "lockoutTime": {
+                          "type": "string"
+                        }
+                      },
+                      "additionalProperties": true
+                    }
+                  },
+                  "additionalProperties": true
+                }
+              }
+            }
+          },
+          "default": {
+            "description": "Hub API error response."
+          }
+        },
+        "security": [
+          {
+            "bearerAuth": []
+          }
+        ]
+      },
+      "post": {
+        "operationId": "postUserLogin",
+        "summary": "Create an authenticated admin session",
+        "tags": [
+          "user"
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "required": [
+                  "password"
+                ],
+                "properties": {
+                  "password": {
+                    "type": "string",
+                    "format": "password"
+                  }
+                }
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "Session created; token is returned under created.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "created": {
+                      "type": "object",
+                      "properties": {
+                        "token": {
+                          "type": "string"
+                        },
+                        "userId": {
+                          "type": "integer"
+                        },
+                        "userLevel": {
+                          "type": "string"
+                        }
+                      },
+                      "required": [
+                        "token",
+                        "userId"
+                      ],
+                      "additionalProperties": true
+                    }
+                  },
+                  "additionalProperties": true
+                }
+              }
+            }
+          },
+          "default": {
+            "description": "Hub API error response."
+          }
+        },
+        "x-schema-inferred-from-ui": true
+      }
+    },
+    "/user/{userId}/language": {
+      "put": {
+        "operationId": "putUserByUseridLanguage",
+        "summary": "PUT /user/{userId}/language",
+        "tags": [
+          "user"
+        ],
+        "responses": {
+          "200": {
+            "description": "Successful response; response schema not exhaustively captured.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "additionalProperties": true
+                }
+              }
+            }
+          },
+          "default": {
+            "description": "Hub API error response."
+          }
+        },
+        "security": [
+          {
+            "bearerAuth": []
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "properties": {
+                  "language": {
+                    "type": "object",
+                    "properties": {
+                      "language": {
+                        "type": "string"
+                      }
+                    },
+                    "required": [
+                      "language"
+                    ],
+                    "additionalProperties": true
+                  }
+                },
+                "required": [
+                  "language"
+                ],
+                "additionalProperties": true
+              }
+            }
+          }
+        },
+        "parameters": [
+          {
+            "name": "userId",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "integer"
+            }
+          }
+        ],
+        "x-schema-inferred-from-ui": true
+      },
+      "get": {
+        "operationId": "getUser{Userid}Language",
+        "summary": "Read the selected UI language",
+        "tags": [
+          "user"
+        ],
+        "security": [
+          {
+            "bearerAuth": []
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Successful response; schema inferred from UI access.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "language": {
+                      "type": "object",
+                      "properties": {
+                        "language": {
+                          "type": "string"
+                        }
+                      },
+                      "additionalProperties": true
+                    }
+                  },
+                  "additionalProperties": true
+                }
+              }
+            }
+          },
+          "default": {
+            "description": "Hub API error response."
+          }
+        },
+        "x-schema-inferred-from-ui": true,
+        "parameters": [
+          {
+            "name": "userId",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "integer"
+            }
+          }
+        ]
+      }
+    },
+    "/user/{userId}/password": {
+      "patch": {
+        "operationId": "patchUserByUseridPassword",
+        "summary": "PATCH /user/{userId}/password",
+        "tags": [
+          "user"
+        ],
+        "responses": {
+          "200": {
+            "description": "Successful response; response schema not exhaustively captured.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "additionalProperties": true
+                }
+              }
+            }
+          },
+          "default": {
+            "description": "Hub API error response."
+          }
+        },
+        "security": [
+          {
+            "bearerAuth": []
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "properties": {
+                  "password": {
+                    "type": "object",
+                    "properties": {
+                      "password": {
+                        "type": "string"
+                      },
+                      "newPassword": {
+                        "type": "string"
+                      }
+                    },
+                    "required": [
+                      "password",
+                      "newPassword"
+                    ],
+                    "additionalProperties": true
+                  }
+                },
+                "required": [
+                  "password"
+                ],
+                "additionalProperties": true
+              }
+            }
+          }
+        },
+        "parameters": [
+          {
+            "name": "userId",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "integer"
+            }
+          }
+        ],
+        "x-schema-inferred-from-ui": true
+      },
+      "put": {
+        "operationId": "putUserByUseridPassword",
+        "summary": "PUT /user/{userId}/password",
+        "tags": [
+          "user"
+        ],
+        "responses": {
+          "200": {
+            "description": "Successful response; response schema not exhaustively captured.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "additionalProperties": true
+                }
+              }
+            }
+          },
+          "default": {
+            "description": "Hub API error response."
+          }
+        },
+        "security": [
+          {
+            "bearerAuth": []
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "properties": {
+                  "password": {
+                    "type": "object",
+                    "properties": {
+                      "newPassword": {
+                        "type": "string"
+                      }
+                    },
+                    "required": [
+                      "newPassword"
+                    ],
+                    "additionalProperties": true
+                  }
+                },
+                "required": [
+                  "password"
+                ],
+                "additionalProperties": true
+              }
+            }
+          }
+        },
+        "parameters": [
+          {
+            "name": "userId",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "integer"
+            }
+          }
+        ],
+        "x-schema-inferred-from-ui": true
+      }
+    },
+    "/user/{userId}/token/{token}": {
+      "delete": {
+        "operationId": "deleteUserByUseridTokenByToken",
+        "summary": "Log out and release the admin session",
+        "tags": [
+          "user"
+        ],
+        "security": [
+          {
+            "bearerAuth": []
+          }
+        ],
+        "parameters": [
+          {
+            "name": "userId",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "integer"
+            }
+          },
+          {
+            "name": "token",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "204": {
+            "description": "Session ended."
+          },
+          "default": {
+            "description": "Hub API error response."
+          }
+        }
+      }
+    },
+    "/user/{userId}/tokens": {
+      "post": {
+        "operationId": "postUserByUseridTokens",
+        "summary": "POST /user/{userId}/tokens",
+        "tags": [
+          "user"
+        ],
+        "responses": {
+          "200": {
+            "description": "Successful response; response schema not exhaustively captured.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "created": {
+                      "type": "object",
+                      "properties": {
+                        "token": {
+                          "type": "string"
+                        },
+                        "userId": {
+                          "type": "integer"
+                        },
+                        "userLevel": {
+                          "type": "string"
+                        }
+                      },
+                      "required": [
+                        "token",
+                        "userId"
+                      ],
+                      "additionalProperties": true
+                    }
+                  },
+                  "additionalProperties": true
+                }
+              }
+            }
+          },
+          "default": {
+            "description": "Hub API error response."
+          }
+        },
+        "security": [
+          {
+            "bearerAuth": []
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "properties": {
+                  "password": {
+                    "type": "string"
+                  }
+                },
+                "required": [
+                  "password"
+                ],
+                "additionalProperties": true
+              }
+            }
+          }
+        },
+        "parameters": [
+          {
+            "name": "userId",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "integer"
+            }
+          }
+        ],
+        "x-schema-inferred-from-ui": true
+      }
+    },
+    "/wifi/band2g/config": {
+      "get": {
+        "operationId": "getWifiBand2GConfig",
+        "summary": "GET /wifi/band2g/config",
+        "tags": [
+          "wifi"
+        ],
+        "responses": {
+          "200": {
+            "description": "Successful response; response schema not exhaustively captured.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "config": {
+                      "type": "object",
+                      "properties": {
+                        "enable": {
+                          "type": "boolean"
+                        },
+                        "radio": {
+                          "type": "object",
+                          "properties": {
+                            "mode": {
+                              "type": "string"
+                            },
+                            "channelMode": {
+                              "type": "string"
+                            },
+                            "channelNumber": {
+                              "type": "integer",
+                              "minimum": 0,
+                              "maximum": 196
+                            },
+                            "channelWidth": {
+                              "type": "string"
+                            }
+                          },
+                          "additionalProperties": true
+                        },
+                        "ssid": {
+                          "type": "object",
+                          "properties": {
+                            "ssid": {
+                              "type": "string"
+                            },
+                            "passphrase": {
+                              "type": "string"
+                            },
+                            "broadcastSsid": {
+                              "type": "boolean"
+                            },
+                            "securityType": {
+                              "type": "string"
+                            }
+                          },
+                          "additionalProperties": true
+                        }
+                      },
+                      "additionalProperties": true
+                    }
+                  },
+                  "required": [
+                    "config"
+                  ],
+                  "additionalProperties": true
+                }
+              }
+            }
+          },
+          "default": {
+            "description": "Hub API error response."
+          }
+        },
+        "security": [
+          {
+            "bearerAuth": []
+          }
+        ],
+        "x-response-schema-inferred-from-ui": true
+      },
+      "patch": {
+        "operationId": "patchWifiBand2GConfig",
+        "summary": "PATCH /wifi/band2g/config",
+        "tags": [
+          "wifi"
+        ],
+        "responses": {
+          "200": {
+            "description": "Successful response; response schema not exhaustively captured.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "additionalProperties": true
+                }
+              }
+            }
+          },
+          "default": {
+            "description": "Hub API error response."
+          }
+        },
+        "security": [
+          {
+            "bearerAuth": []
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "properties": {
+                  "config": {
+                    "type": "object",
+                    "properties": {
+                      "enable": {
+                        "type": "boolean"
+                      },
+                      "radio": {
+                        "type": "object",
+                        "properties": {
+                          "mode": {
+                            "type": "string"
+                          },
+                          "channelMode": {
+                            "type": "string"
+                          },
+                          "channelNumber": {
+                            "type": "integer",
+                            "minimum": 0,
+                            "maximum": 196
+                          },
+                          "channelWidth": {
+                            "type": "string"
+                          }
+                        },
+                        "additionalProperties": true
+                      },
+                      "ssid": {
+                        "type": "object",
+                        "properties": {
+                          "ssid": {
+                            "type": "string"
+                          },
+                          "passphrase": {
+                            "type": "string"
+                          },
+                          "broadcastSsid": {
+                            "type": "boolean"
+                          },
+                          "securityType": {
+                            "type": "string"
+                          }
+                        },
+                        "additionalProperties": true
+                      }
+                    },
+                    "additionalProperties": true
+                  }
+                },
+                "required": [
+                  "config"
+                ],
+                "additionalProperties": true
+              }
+            }
+          }
+        },
+        "x-schema-inferred-from-ui": true
+      }
+    },
+    "/wifi/band2g/defaults": {
+      "get": {
+        "operationId": "getWifiBand2GDefaults",
+        "summary": "GET /wifi/band2g/defaults",
+        "tags": [
+          "wifi"
+        ],
+        "responses": {
+          "200": {
+            "description": "Successful response; response schema not exhaustively captured.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "additionalProperties": true
+                }
+              }
+            }
+          },
+          "default": {
+            "description": "Hub API error response."
+          }
+        },
+        "security": [
+          {
+            "bearerAuth": []
+          }
+        ]
+      }
+    },
+    "/wifi/band2g/guest/config": {
+      "get": {
+        "operationId": "getWifiBand2GGuestConfig",
+        "summary": "GET /wifi/band2g/guest/config",
+        "tags": [
+          "wifi"
+        ],
+        "responses": {
+          "200": {
+            "description": "Successful response; response schema not exhaustively captured.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "additionalProperties": true
+                }
+              }
+            }
+          },
+          "default": {
+            "description": "Hub API error response."
+          }
+        },
+        "security": [
+          {
+            "bearerAuth": []
+          }
+        ]
+      },
+      "patch": {
+        "operationId": "patchWifiBand2GGuestConfig",
+        "summary": "PATCH /wifi/band2g/guest/config",
+        "tags": [
+          "wifi"
+        ],
+        "responses": {
+          "200": {
+            "description": "Successful response; response schema not exhaustively captured.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "additionalProperties": true
+                }
+              }
+            }
+          },
+          "default": {
+            "description": "Hub API error response."
+          }
+        },
+        "security": [
+          {
+            "bearerAuth": []
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "properties": {
+                  "config": {
+                    "type": "object",
+                    "properties": {
+                      "enable": {
+                        "type": "boolean"
+                      },
+                      "ssid": {
+                        "type": "object",
+                        "properties": {
+                          "ssid": {
+                            "type": "string"
+                          },
+                          "passphrase": {
+                            "type": "string"
+                          }
+                        },
+                        "required": [
+                          "ssid",
+                          "passphrase"
+                        ],
+                        "additionalProperties": true
+                      }
+                    },
+                    "additionalProperties": true
+                  }
+                },
+                "required": [
+                  "config"
+                ],
+                "additionalProperties": true
+              }
+            }
+          }
+        },
+        "x-schema-inferred-from-ui": true
+      }
+    },
+    "/wifi/band2g/state": {
+      "get": {
+        "operationId": "getWifiBand2GState",
+        "summary": "GET /wifi/band2g/state",
+        "tags": [
+          "wifi"
+        ],
+        "responses": {
+          "200": {
+            "description": "Successful response; response schema not exhaustively captured.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "additionalProperties": true
+                }
+              }
+            }
+          },
+          "default": {
+            "description": "Hub API error response."
+          }
+        },
+        "security": [
+          {
+            "bearerAuth": []
+          }
+        ]
+      }
+    },
+    "/wifi/band2g/wps/config": {
+      "get": {
+        "operationId": "getWifiBand2GWpsConfig",
+        "summary": "GET /wifi/band2g/wps/config",
+        "tags": [
+          "wifi"
+        ],
+        "responses": {
+          "200": {
+            "description": "Successful response; response schema not exhaustively captured.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "config": {
+                      "type": "object",
+                      "properties": {
+                        "enable": {
+                          "type": "boolean"
+                        }
+                      },
+                      "additionalProperties": true
+                    }
+                  },
+                  "required": [
+                    "config"
+                  ],
+                  "additionalProperties": true
+                }
+              }
+            }
+          },
+          "default": {
+            "description": "Hub API error response."
+          }
+        },
+        "security": [
+          {
+            "bearerAuth": []
+          }
+        ],
+        "x-response-schema-inferred-from-ui": true
+      },
+      "put": {
+        "operationId": "putWifiBand2GWpsConfig",
+        "summary": "PUT /wifi/band2g/wps/config",
+        "tags": [
+          "wifi"
+        ],
+        "responses": {
+          "200": {
+            "description": "Successful response; response schema not exhaustively captured.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "additionalProperties": true
+                }
+              }
+            }
+          },
+          "default": {
+            "description": "Hub API error response."
+          }
+        },
+        "security": [
+          {
+            "bearerAuth": []
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "properties": {
+                  "wpsEnabled": {
+                    "type": "object",
+                    "properties": {
+                      "config": {
+                        "type": "object",
+                        "properties": {
+                          "enable": {
+                            "type": "boolean"
+                          }
+                        },
+                        "required": [
+                          "enable"
+                        ],
+                        "additionalProperties": true
+                      }
+                    },
+                    "required": [
+                      "config"
+                    ],
+                    "additionalProperties": true
+                  }
+                },
+                "required": [
+                  "wpsEnabled"
+                ],
+                "additionalProperties": true
+              }
+            }
+          }
+        },
+        "x-schema-inferred-from-ui": true
+      }
+    },
+    "/wifi/band2g/wps/pairing/jobs": {
+      "post": {
+        "operationId": "postWifiBand2GWpsPairingJobs",
+        "summary": "POST /wifi/band2g/wps/pairing/jobs",
+        "tags": [
+          "wifi"
+        ],
+        "responses": {
+          "200": {
+            "description": "Successful response; response schema not exhaustively captured.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "additionalProperties": true
+                }
+              }
+            }
+          },
+          "default": {
+            "description": "Hub API error response."
+          }
+        },
+        "security": [
+          {
+            "bearerAuth": []
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "properties": {
+                  "action": {
+                    "type": "string",
+                    "enum": [
+                      "start"
+                    ]
+                  }
+                },
+                "required": [
+                  "action"
+                ],
+                "additionalProperties": true
+              }
+            }
+          }
+        },
+        "x-schema-inferred-from-ui": true
+      }
+    },
+    "/wifi/band2g/wps/pairing/jobs/{jobId}": {
+      "get": {
+        "operationId": "getWifiBand2GWpsPairingJobs{Jobid}",
+        "summary": "Read WPS pairing job status",
+        "tags": [
+          "wifi"
+        ],
+        "security": [
+          {
+            "bearerAuth": []
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Successful response; schema inferred from UI access.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "pairingJob": {
+                      "type": "object",
+                      "properties": {
+                        "status": {
+                          "type": "string"
+                        }
+                      },
+                      "additionalProperties": true
+                    }
+                  },
+                  "additionalProperties": true
+                }
+              }
+            }
+          },
+          "default": {
+            "description": "Hub API error response."
+          }
+        },
+        "x-schema-inferred-from-ui": true,
+        "parameters": [
+          {
+            "name": "jobId",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ]
+      },
+      "delete": {
+        "operationId": "deleteWifiBand2GWpsPairingJobs{Jobid}",
+        "summary": "Cancel or remove a WPS pairing job",
+        "tags": [
+          "wifi"
+        ],
+        "security": [
+          {
+            "bearerAuth": []
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Successful response; schema inferred from UI access.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "additionalProperties": true
+                }
+              }
+            }
+          },
+          "default": {
+            "description": "Hub API error response."
+          }
+        },
+        "x-schema-inferred-from-ui": true,
+        "parameters": [
+          {
+            "name": "jobId",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ]
+      }
+    },
+    "/wifi/band5g/config": {
+      "get": {
+        "operationId": "getWifiBand5GConfig",
+        "summary": "GET /wifi/band5g/config",
+        "tags": [
+          "wifi"
+        ],
+        "responses": {
+          "200": {
+            "description": "Successful response; response schema not exhaustively captured.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "config": {
+                      "type": "object",
+                      "properties": {
+                        "enable": {
+                          "type": "boolean"
+                        },
+                        "radio": {
+                          "type": "object",
+                          "properties": {
+                            "mode": {
+                              "type": "string"
+                            },
+                            "channelMode": {
+                              "type": "string"
+                            },
+                            "channelNumber": {
+                              "type": "integer",
+                              "minimum": 0,
+                              "maximum": 196
+                            },
+                            "channelWidth": {
+                              "type": "string"
+                            }
+                          },
+                          "additionalProperties": true
+                        },
+                        "ssid": {
+                          "type": "object",
+                          "properties": {
+                            "ssid": {
+                              "type": "string"
+                            },
+                            "passphrase": {
+                              "type": "string"
+                            },
+                            "broadcastSsid": {
+                              "type": "boolean"
+                            },
+                            "securityType": {
+                              "type": "string"
+                            }
+                          },
+                          "additionalProperties": true
+                        }
+                      },
+                      "additionalProperties": true
+                    }
+                  },
+                  "required": [
+                    "config"
+                  ],
+                  "additionalProperties": true
+                }
+              }
+            }
+          },
+          "default": {
+            "description": "Hub API error response."
+          }
+        },
+        "security": [
+          {
+            "bearerAuth": []
+          }
+        ],
+        "x-response-schema-inferred-from-ui": true
+      },
+      "patch": {
+        "operationId": "patchWifiBand5GConfig",
+        "summary": "PATCH /wifi/band5g/config",
+        "tags": [
+          "wifi"
+        ],
+        "responses": {
+          "200": {
+            "description": "Successful response; response schema not exhaustively captured.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "additionalProperties": true
+                }
+              }
+            }
+          },
+          "default": {
+            "description": "Hub API error response."
+          }
+        },
+        "security": [
+          {
+            "bearerAuth": []
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "properties": {
+                  "config": {
+                    "type": "object",
+                    "properties": {
+                      "enable": {
+                        "type": "boolean"
+                      },
+                      "radio": {
+                        "type": "object",
+                        "properties": {
+                          "mode": {
+                            "type": "string"
+                          },
+                          "channelMode": {
+                            "type": "string"
+                          },
+                          "channelNumber": {
+                            "type": "integer",
+                            "minimum": 0,
+                            "maximum": 196
+                          },
+                          "channelWidth": {
+                            "type": "string"
+                          }
+                        },
+                        "additionalProperties": true
+                      },
+                      "ssid": {
+                        "type": "object",
+                        "properties": {
+                          "ssid": {
+                            "type": "string"
+                          },
+                          "passphrase": {
+                            "type": "string"
+                          },
+                          "broadcastSsid": {
+                            "type": "boolean"
+                          },
+                          "securityType": {
+                            "type": "string"
+                          }
+                        },
+                        "additionalProperties": true
+                      }
+                    },
+                    "additionalProperties": true
+                  }
+                },
+                "required": [
+                  "config"
+                ],
+                "additionalProperties": true
+              }
+            }
+          }
+        },
+        "x-schema-inferred-from-ui": true
+      }
+    },
+    "/wifi/band5g/guest/config": {
+      "get": {
+        "operationId": "getWifiBand5GGuestConfig",
+        "summary": "GET /wifi/band5g/guest/config",
+        "tags": [
+          "wifi"
+        ],
+        "responses": {
+          "200": {
+            "description": "Successful response; response schema not exhaustively captured.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "additionalProperties": true
+                }
+              }
+            }
+          },
+          "default": {
+            "description": "Hub API error response."
+          }
+        },
+        "security": [
+          {
+            "bearerAuth": []
+          }
+        ]
+      },
+      "patch": {
+        "operationId": "patchWifiBand5GGuestConfig",
+        "summary": "PATCH /wifi/band5g/guest/config",
+        "tags": [
+          "wifi"
+        ],
+        "responses": {
+          "200": {
+            "description": "Successful response; response schema not exhaustively captured.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "additionalProperties": true
+                }
+              }
+            }
+          },
+          "default": {
+            "description": "Hub API error response."
+          }
+        },
+        "security": [
+          {
+            "bearerAuth": []
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "properties": {
+                  "config": {
+                    "type": "object",
+                    "properties": {
+                      "enable": {
+                        "type": "boolean"
+                      },
+                      "ssid": {
+                        "type": "object",
+                        "properties": {
+                          "ssid": {
+                            "type": "string"
+                          },
+                          "passphrase": {
+                            "type": "string"
+                          }
+                        },
+                        "required": [
+                          "ssid",
+                          "passphrase"
+                        ],
+                        "additionalProperties": true
+                      }
+                    },
+                    "additionalProperties": true
+                  }
+                },
+                "required": [
+                  "config"
+                ],
+                "additionalProperties": true
+              }
+            }
+          }
+        },
+        "x-schema-inferred-from-ui": true
+      }
+    },
+    "/wifi/band5g/state": {
+      "get": {
+        "operationId": "getWifiBand5GState",
+        "summary": "GET /wifi/band5g/state",
+        "tags": [
+          "wifi"
+        ],
+        "responses": {
+          "200": {
+            "description": "Successful response; response schema not exhaustively captured.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "additionalProperties": true
+                }
+              }
+            }
+          },
+          "default": {
+            "description": "Hub API error response."
+          }
+        },
+        "security": [
+          {
+            "bearerAuth": []
+          }
+        ]
+      }
+    },
+    "/wifi/band5g/wps/config": {
+      "get": {
+        "operationId": "getWifiBand5GWpsConfig",
+        "summary": "GET /wifi/band5g/wps/config",
+        "tags": [
+          "wifi"
+        ],
+        "responses": {
+          "200": {
+            "description": "Successful response; response schema not exhaustively captured.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "config": {
+                      "type": "object",
+                      "properties": {
+                        "enable": {
+                          "type": "boolean"
+                        }
+                      },
+                      "additionalProperties": true
+                    }
+                  },
+                  "required": [
+                    "config"
+                  ],
+                  "additionalProperties": true
+                }
+              }
+            }
+          },
+          "default": {
+            "description": "Hub API error response."
+          }
+        },
+        "security": [
+          {
+            "bearerAuth": []
+          }
+        ],
+        "x-response-schema-inferred-from-ui": true
+      },
+      "put": {
+        "operationId": "putWifiBand5GWpsConfig",
+        "summary": "PUT /wifi/band5g/wps/config",
+        "tags": [
+          "wifi"
+        ],
+        "responses": {
+          "200": {
+            "description": "Successful response; response schema not exhaustively captured.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "additionalProperties": true
+                }
+              }
+            }
+          },
+          "default": {
+            "description": "Hub API error response."
+          }
+        },
+        "security": [
+          {
+            "bearerAuth": []
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "properties": {
+                  "wpsEnabled": {
+                    "type": "object",
+                    "properties": {
+                      "config": {
+                        "type": "object",
+                        "properties": {
+                          "enable": {
+                            "type": "boolean"
+                          }
+                        },
+                        "required": [
+                          "enable"
+                        ],
+                        "additionalProperties": true
+                      }
+                    },
+                    "required": [
+                      "config"
+                    ],
+                    "additionalProperties": true
+                  }
+                },
+                "required": [
+                  "wpsEnabled"
+                ],
+                "additionalProperties": true
+              }
+            }
+          }
+        },
+        "x-schema-inferred-from-ui": true
+      }
+    },
+    "/wifi/band5g/wps/pairing/jobs": {
+      "post": {
+        "operationId": "postWifiBand5GWpsPairingJobs",
+        "summary": "POST /wifi/band5g/wps/pairing/jobs",
+        "tags": [
+          "wifi"
+        ],
+        "responses": {
+          "200": {
+            "description": "Successful response; response schema not exhaustively captured.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "additionalProperties": true
+                }
+              }
+            }
+          },
+          "default": {
+            "description": "Hub API error response."
+          }
+        },
+        "security": [
+          {
+            "bearerAuth": []
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "properties": {
+                  "action": {
+                    "type": "string",
+                    "enum": [
+                      "start"
+                    ]
+                  }
+                },
+                "required": [
+                  "action"
+                ],
+                "additionalProperties": true
+              }
+            }
+          }
+        },
+        "x-schema-inferred-from-ui": true
+      }
+    },
+    "/wifi/band5g/wps/pairing/jobs/{jobId}": {
+      "get": {
+        "operationId": "getWifiBand5GWpsPairingJobs{Jobid}",
+        "summary": "Read WPS pairing job status",
+        "tags": [
+          "wifi"
+        ],
+        "security": [
+          {
+            "bearerAuth": []
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Successful response; schema inferred from UI access.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "pairingJob": {
+                      "type": "object",
+                      "properties": {
+                        "status": {
+                          "type": "string"
+                        }
+                      },
+                      "additionalProperties": true
+                    }
+                  },
+                  "additionalProperties": true
+                }
+              }
+            }
+          },
+          "default": {
+            "description": "Hub API error response."
+          }
+        },
+        "x-schema-inferred-from-ui": true,
+        "parameters": [
+          {
+            "name": "jobId",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ]
+      },
+      "delete": {
+        "operationId": "deleteWifiBand5GWpsPairingJobs{Jobid}",
+        "summary": "Cancel or remove a WPS pairing job",
+        "tags": [
+          "wifi"
+        ],
+        "security": [
+          {
+            "bearerAuth": []
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Successful response; schema inferred from UI access.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "additionalProperties": true
+                }
+              }
+            }
+          },
+          "default": {
+            "description": "Hub API error response."
+          }
+        },
+        "x-schema-inferred-from-ui": true,
+        "parameters": [
+          {
+            "name": "jobId",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ]
+      }
+    },
+    "/wifi/capabilities": {
+      "get": {
+        "operationId": "getWifiCapabilities",
+        "summary": "GET /wifi/capabilities",
+        "tags": [
+          "wifi"
+        ],
+        "responses": {
+          "200": {
+            "description": "Successful response; response schema not exhaustively captured.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "additionalProperties": true
+                }
+              }
+            }
+          },
+          "default": {
+            "description": "Hub API error response."
+          }
+        },
+        "security": [
+          {
+            "bearerAuth": []
+          }
+        ]
+      }
+    },
+    "/wifi/smartmode": {
+      "get": {
+        "operationId": "getWifiSmartmode",
+        "summary": "GET /wifi/smartmode",
+        "tags": [
+          "wifi"
+        ],
+        "responses": {
+          "200": {
+            "description": "Successful response; response schema not exhaustively captured.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "additionalProperties": true
+                }
+              }
+            }
+          },
+          "default": {
+            "description": "Hub API error response."
+          }
+        },
+        "security": [
+          {
+            "bearerAuth": []
+          }
+        ]
+      },
+      "put": {
+        "operationId": "putWifiSmartmode",
+        "summary": "PUT /wifi/smartmode",
+        "tags": [
+          "wifi"
+        ],
+        "responses": {
+          "200": {
+            "description": "Successful response; response schema not exhaustively captured.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "additionalProperties": true
+                }
+              }
+            }
+          },
+          "default": {
+            "description": "Hub API error response."
+          }
+        },
+        "security": [
+          {
+            "bearerAuth": []
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "properties": {
+                  "smartmode": {
+                    "type": "object",
+                    "properties": {
+                      "enable": {
+                        "type": "boolean"
+                      }
+                    },
+                    "required": [
+                      "enable"
+                    ],
+                    "additionalProperties": true
+                  }
+                },
+                "required": [
+                  "smartmode"
+                ],
+                "additionalProperties": true
+              }
+            }
+          }
+        },
+        "x-schema-inferred-from-ui": true
+      }
+    }
+  },
+  "x-source": {
+    "source": "Live /index.js bundle on the local Hub 5 admin UI; HTTP method and route strings parsed from frontend calls.",
+    "firmware": "LG-RDK_13.7.3-2509.5 (reported by user)",
+    "capturedAt": "2026-12-14",
+    "limitations": [
+      "No write operations were sent during extraction.",
+      "Authenticated DHCP read was blocked by error code 65545 (existing admin session).",
+      "Most request and response schemas are generic; only UI payloads directly inspected are expanded.",
+      "Some endpoints may be unavailable or feature-gated on this Hub.",
+      "Inferred schemas reflect UI construction/access patterns and may omit optional firmware-specific fields."
+    ]
+  }
+}

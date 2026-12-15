@@ -1,0 +1,41 @@
+version: 2
+
+project_name: hub5
+
+builds:
+  - id: windows_amd64
+    main: ./cmd/hub5
+    binary: hub5
+    goos: [windows]
+    goarch: [amd64]
+    env: [CGO_ENABLED=0]
+    flags: [-trimpath]
+    ldflags:
+      - -s -w -X github.com/lexwebb/virgin-hub-5-management-api/internal/cli.Version={{ .Version }}
+
+archives:
+  - id: windows_amd64
+    ids: [windows_amd64]
+    formats: [zip]
+    name_template: '{{ .ProjectName }}_{{ .Version }}_windows_amd64'
+    files: [LICENSE, NOTICE.md]
+
+release:
+  disable: true
+
+chocolateys:
+  - name: hub5
+    ids: [windows_amd64]
+    title: Hub 5 management CLI
+    authors: lexwebb
+    project_url: https://github.com/lexwebb/virgin-hub-5-management-api
+    license_url: https://github.com/lexwebb/virgin-hub-5-management-api/blob/main/LICENSE
+    package_source_url: https://github.com/lexwebb/virgin-hub-5-management-api
+    bug_tracker_url: https://github.com/lexwebb/virgin-hub-5-management-api/issues
+    summary: Unofficial CLI for the local Virgin Media Hub 5 management API
+    description: Unofficial CLI for the local Virgin Media Hub 5 management API
+    api_key: '{{ .Env.CHOCOLATEY_API_KEY }}'
+    skip_publish: true
+
+announce:
+  skip: true

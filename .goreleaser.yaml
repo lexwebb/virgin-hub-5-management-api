@@ -170,20 +170,6 @@ aurs:
     private_key: '{{ .Env.AUR_PRIVATE_KEY }}'
     skip_upload: true
 
-chocolateys:
-  - name: hub5
-    ids: [windows_amd64]
-    title: Hub 5 management CLI
-    authors: lexwebb
-    project_url: https://github.com/lexwebb/virgin-hub-5-management-api
-    license_url: https://github.com/lexwebb/virgin-hub-5-management-api/blob/main/LICENSE
-    package_source_url: https://github.com/lexwebb/virgin-hub-5-management-api
-    bug_tracker_url: https://github.com/lexwebb/virgin-hub-5-management-api/issues
-    summary: Unofficial CLI for the local Virgin Media Hub 5 management API
-    description: Unofficial CLI for the local Virgin Media Hub 5 management API
-    api_key: '{{ .Env.CHOCOLATEY_API_KEY }}'
-    skip_publish: true
-
 nfpms:
   - id: linux-packages
     package_name: hub5

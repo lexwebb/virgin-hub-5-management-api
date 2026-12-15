@@ -13,7 +13,7 @@ The GoReleaser configuration includes the applicable package manager integration
 | WinGet | Manifest pull request | Targets Microsoft's `winget-pkgs` | Configure the GoReleaser repository as a fork and open a PR to Microsoft's repository; requires GitHub credentials and a successful upstream submission. |
 | Nix | NUR package | Configured for `lexwebb/nur-packages` | Set up/register the NUR repository and package structure, then enable `nix[].skip_upload` and provide write access. |
 | Arch Linux | AUR binary package | AUR package metadata configured | Register `hub5-bin` on AUR, add an AUR SSH deploy key as the `AUR_PRIVATE_KEY` Actions secret, and enable `aurs[].skip_upload`. |
-| Chocolatey | Chocolatey package | Metadata configured | Reserve/publish the package name, add the Chocolatey API key as `CHOCOLATEY_API_KEY`, and set `chocolateys[].skip_publish` to `false`. |
+| Chocolatey | Chocolatey package | Built on Windows by a separate GoReleaser config and attached to GitHub Releases; store publishing is off | Reserve the package name, add the Chocolatey API key as `CHOCOLATEY_API_KEY`, and set `chocolateys[].skip_publish` to `false` in `.goreleaser-chocolatey.yaml`. |
 | Snap Store | Snap | Snap artifact is built by tagged releases; store publishing is off | Reserve the `hub5` snap name, configure Snapcraft store credentials, and enable store publishing. |
 
 The `nfpms` section creates `.deb`, `.rpm`, `.apk`, and Arch packages. They are attached to GitHub Releases; hosting signed apt/yum repositories would require a separate repository service and signing-key setup.

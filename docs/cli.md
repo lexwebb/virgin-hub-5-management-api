@@ -8,7 +8,7 @@ The `hub5` CLI manages a Hub through its local HTTPS REST API. Examples use `hub
 go build -o dist/hub5 ./cmd/hub5
 ```
 
-Tagged releases publish archives for Linux, macOS, and Windows on amd64 and arm64. Download the matching archive from the GitHub Releases page, verify it with `checksums.txt`, then extract the `hub5` executable. Linux `.deb`, `.rpm`, `.apk`, and Arch Linux packages are also attached. Homebrew, Scoop, WinGet, NUR, AUR, Chocolatey, and Snapcraft release integrations are configured but await their registry credentials and account setup. See the [distribution status and setup](distribution.md).
+Tagged releases publish archives for Linux, macOS, and Windows on amd64 and arm64. Download the matching archive from the GitHub Releases page, verify it with `checksums.txt`, then extract the `hub5` executable. Linux `.deb`, `.rpm`, `.apk`, Arch Linux, Snap, and Chocolatey packages are also attached. Homebrew, Scoop, WinGet, NUR, AUR, and Snap Store publishing await registry credentials and account setup. See the [distribution status and setup](distribution.md).
 
 ## Authentication and connection options
 

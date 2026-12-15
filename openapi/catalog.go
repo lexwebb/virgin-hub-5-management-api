@@ -1,3 +1,4 @@
+// Package openapi loads and validates requests against the embedded Hub API spec.
 package openapi
 
 import (
@@ -19,6 +20,7 @@ import (
 //go:embed openapi.json
 var specJSON []byte
 
+// Endpoint describes one operation in the embedded OpenAPI document.
 type Endpoint struct {
 	Method      string
 	Path        string

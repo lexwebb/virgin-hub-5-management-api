@@ -1,3 +1,4 @@
+// Package main is the hub5 command-line entry point.
 package main
 
 import (
@@ -11,10 +12,15 @@ import (
 )
 
 func main() {
+	os.Exit(run())
+}
+
+func run() int {
 	ctx, stop := signal.NotifyContext(context.Background(), os.Interrupt, syscall.SIGTERM)
 	defer stop()
 	if err := cli.New().Run(ctx, os.Args); err != nil {
 		_, _ = fmt.Fprintln(os.Stderr, "Error:", err)
-		os.Exit(1)
+		return 1
 	}
+	return 0
 }

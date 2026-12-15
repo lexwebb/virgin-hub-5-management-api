@@ -1,3 +1,4 @@
+// Package hub5 provides an authenticated Go client for the Virgin Media Hub 5 API.
 package hub5
 
 import (
@@ -53,13 +54,13 @@ func New(options Options) (*Client, error) {
 		return nil, fmt.Errorf("parse Hub URL: %w", err)
 	}
 	if parsed.Scheme != "https" || parsed.Host == "" {
-		return nil, errors.New("Hub URL must be an absolute https URL, including /rest/v1")
+		return nil, errors.New("hub URL must be an absolute https URL, including /rest/v1")
 	}
 	if parsed.User != nil || !strings.HasSuffix(strings.TrimRight(parsed.Path, "/"), "/rest/v1") {
-		return nil, errors.New("Hub URL must end with /rest/v1 and must not contain URL credentials")
+		return nil, errors.New("hub URL must end with /rest/v1 and must not contain URL credentials")
 	}
 	if parsed.RawQuery != "" || parsed.Fragment != "" {
-		return nil, errors.New("Hub URL must not include a query or fragment")
+		return nil, errors.New("hub URL must not include a query or fragment")
 	}
 
 	httpClient := options.HTTPClient
@@ -119,7 +120,7 @@ func (c *Client) Login(ctx context.Context, password string) error {
 		return err
 	}
 	if response.Created.Token == "" {
-		return errors.New("Hub login response did not contain a session token")
+		return errors.New("hub login response did not contain a session token")
 	}
 	c.token = response.Created.Token
 	c.userID = response.Created.UserID
@@ -300,9 +301,9 @@ func (c *Client) request(ctx context.Context, method, path string, payload any, 
 
 	response, err := c.http.Do(req)
 	if err != nil {
-		return fmt.Errorf("Hub request failed: %w", err)
+		return fmt.Errorf("hub request failed: %w", err)
 	}
-	defer response.Body.Close()
+	defer func() { _ = response.Body.Close() }()
 	data, err := io.ReadAll(io.LimitReader(response.Body, 16<<20))
 	if err != nil {
 		return fmt.Errorf("read Hub response: %w", err)

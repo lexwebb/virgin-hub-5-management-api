@@ -176,11 +176,11 @@ func validateDHCP(config hub5.IPv4DHCPConfig, current hub5.IPv4DHCPSettings) err
 		ip, parseErr := netip.ParseAddr(blocked.IP)
 		blockedMask := net.ParseIP(blocked.Mask).To4()
 		if parseErr != nil || !ip.Is4() || blockedMask == nil {
-			return errors.New("Hub returned an invalid blocked-IP range; refusing to guess whether the DHCP pool overlaps it")
+			return errors.New("hub returned an invalid blocked-IP range; refusing to guess whether the DHCP pool overlaps it")
 		}
 		bits, total := net.IPMask(blockedMask).Size()
 		if total != 32 {
-			return errors.New("Hub returned a non-contiguous blocked-IP mask; refusing to guess whether the DHCP pool overlaps it")
+			return errors.New("hub returned a non-contiguous blocked-IP mask; refusing to guess whether the DHCP pool overlaps it")
 		}
 		blockedPrefix := netip.PrefixFrom(ip, bits).Masked()
 		blockedStart := ipv4Number(blockedPrefix.Addr())

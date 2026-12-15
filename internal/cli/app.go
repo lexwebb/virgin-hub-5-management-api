@@ -1,3 +1,4 @@
+// Package cli defines the hub5 command-line interface.
 package cli
 
 import (
@@ -146,9 +147,10 @@ func runSet(ctx context.Context, cmd *cli.Command) error {
 	}
 	if !cmd.Bool("apply") {
 		requirement := "add --apply to send it"
-		if risk == "disruptive" {
+		switch risk {
+		case "disruptive":
 			requirement = "add --apply --confirm-disruption to send it"
-		} else if risk == "destructive" {
+		case "destructive":
 			requirement = "add --apply --confirm-destructive to send it"
 		}
 		_, err := fmt.Fprintf(cmd.Writer, "Valid %s request for %s (risk: %s). Dry run only; %s.\n", method, path, risk, requirement)
@@ -243,7 +245,7 @@ func password(stderr io.Writer) (string, error) {
 		return "", fmt.Errorf("read Hub admin password: %w", err)
 	}
 	if len(value) == 0 {
-		return "", errors.New("Hub admin password cannot be empty")
+		return "", errors.New("hub admin password cannot be empty")
 	}
 	return string(value), nil
 }

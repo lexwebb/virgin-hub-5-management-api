@@ -118,7 +118,7 @@ homebrew_casks:
       owner: lexwebb
       name: homebrew-tap
       token: '{{ .Env.PACKAGE_GITHUB_TOKEN }}'
-    skip_upload: true
+    skip_upload: false
 
 scoops:
   - name: hub5
@@ -130,7 +130,7 @@ scoops:
       owner: lexwebb
       name: scoop-bucket
       token: '{{ .Env.PACKAGE_GITHUB_TOKEN }}'
-    skip_upload: true
+    skip_upload: false
 
 winget:
   - name: hub5
@@ -156,7 +156,7 @@ winget:
           owner: microsoft
           name: winget-pkgs
           branch: master
-    skip_upload: true
+    skip_upload: false
 
 nix:
   - name: hub5
@@ -169,7 +169,7 @@ nix:
       owner: lexwebb
       name: nur-packages
       token: '{{ .Env.PACKAGE_GITHUB_TOKEN }}'
-    skip_upload: true
+    skip_upload: false
 
 aurs:
   - name: hub5-bin

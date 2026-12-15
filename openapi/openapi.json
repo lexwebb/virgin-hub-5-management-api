@@ -53,7 +53,8 @@
           {
             "bearerAuth": []
           }
-        ]
+        ],
+        "x-risk": "read-only"
       }
     },
     "/cablemodem/downstream/primary_": {
@@ -83,7 +84,8 @@
           {
             "bearerAuth": []
           }
-        ]
+        ],
+        "x-risk": "read-only"
       }
     },
     "/cablemodem/serviceflows": {
@@ -113,7 +115,8 @@
           {
             "bearerAuth": []
           }
-        ]
+        ],
+        "x-risk": "read-only"
       }
     },
     "/cablemodem/state": {
@@ -143,7 +146,8 @@
           {
             "bearerAuth": []
           }
-        ]
+        ],
+        "x-risk": "read-only"
       }
     },
     "/cablemodem/state_": {
@@ -173,7 +177,8 @@
           {
             "bearerAuth": []
           }
-        ]
+        ],
+        "x-risk": "read-only"
       }
     },
     "/cablemodem/upstream": {
@@ -203,7 +208,8 @@
           {
             "bearerAuth": []
           }
-        ]
+        ],
+        "x-risk": "read-only"
       }
     },
     "/cablemodem/upstream/primary_": {
@@ -233,7 +239,8 @@
           {
             "bearerAuth": []
           }
-        ]
+        ],
+        "x-risk": "read-only"
       }
     },
     "/echo": {
@@ -299,7 +306,8 @@
             }
           }
         },
-        "x-schema-inferred-from-ui": true
+        "x-schema-inferred-from-ui": true,
+        "x-risk": "normal"
       }
     },
     "/mta/lines": {
@@ -329,7 +337,8 @@
           {
             "bearerAuth": []
           }
-        ]
+        ],
+        "x-risk": "read-only"
       }
     },
     "/network/ddns/clients": {
@@ -359,7 +368,8 @@
           {
             "bearerAuth": []
           }
-        ]
+        ],
+        "x-risk": "read-only"
       },
       "post": {
         "operationId": "postNetworkDdnsClients",
@@ -426,7 +436,8 @@
             }
           }
         },
-        "x-schema-inferred-from-ui": true
+        "x-schema-inferred-from-ui": true,
+        "x-risk": "normal"
       }
     },
     "/network/ddns/clients/{clientId}": {
@@ -505,7 +516,8 @@
             }
           }
         ],
-        "x-schema-inferred-from-ui": true
+        "x-schema-inferred-from-ui": true,
+        "x-risk": "normal"
       }
     },
     "/network/ddns/clients/{clientId}/state": {
@@ -545,7 +557,8 @@
               "type": "string"
             }
           }
-        ]
+        ],
+        "x-risk": "read-only"
       }
     },
     "/network/ddns/services": {
@@ -575,7 +588,8 @@
           {
             "bearerAuth": []
           }
-        ]
+        ],
+        "x-risk": "read-only"
       }
     },
     "/network/dns": {
@@ -648,7 +662,8 @@
             "bearerAuth": []
           }
         ],
-        "x-response-schema-inferred-from-ui": true
+        "x-response-schema-inferred-from-ui": true,
+        "x-risk": "read-only"
       },
       "put": {
         "operationId": "putNetworkDns",
@@ -730,7 +745,8 @@
             }
           }
         },
-        "x-schema-inferred-from-ui": true
+        "x-schema-inferred-from-ui": true,
+        "x-risk": "disruptive"
       }
     },
     "/network/hosts": {
@@ -838,7 +854,8 @@
             "bearerAuth": []
           }
         ],
-        "x-response-schema-inferred-from-ui": true
+        "x-response-schema-inferred-from-ui": true,
+        "x-risk": "read-only"
       }
     },
     "/network/ipportfilters": {
@@ -868,7 +885,8 @@
           {
             "bearerAuth": []
           }
-        ]
+        ],
+        "x-risk": "read-only"
       }
     },
     "/network/ipv4/dhcp": {
@@ -980,7 +998,8 @@
         "x-live-verified-on": {
           "firmware": "LG-RDK_13.7.3-2509.5",
           "date": "2026-12-15"
-        }
+        },
+        "x-risk": "read-only"
       },
       "put": {
         "operationId": "putNetworkIpv4Dhcp",
@@ -1058,7 +1077,8 @@
             }
           }
         },
-        "x-schema-inferred-from-ui": true
+        "x-schema-inferred-from-ui": true,
+        "x-risk": "disruptive"
       }
     },
     "/network/ipv4/dmz": {
@@ -1088,7 +1108,8 @@
           {
             "bearerAuth": []
           }
-        ]
+        ],
+        "x-risk": "read-only"
       },
       "put": {
         "operationId": "putNetworkIpv4Dmz",
@@ -1146,7 +1167,8 @@
             }
           }
         },
-        "x-schema-inferred-from-ui": true
+        "x-schema-inferred-from-ui": true,
+        "x-risk": "disruptive"
       }
     },
     "/network/ipv4/firewall": {
@@ -1211,7 +1233,8 @@
             }
           }
         },
-        "x-schema-inferred-from-ui": true
+        "x-schema-inferred-from-ui": true,
+        "x-risk": "disruptive"
       },
       "get": {
         "operationId": "getNetworkIpv4Firewall",
@@ -1263,7 +1286,8 @@
             "bearerAuth": []
           }
         ],
-        "x-response-schema-inferred-from-ui": true
+        "x-response-schema-inferred-from-ui": true,
+        "x-risk": "read-only"
       }
     },
     "/network/ipv4/info": {
@@ -1317,7 +1341,8 @@
             "bearerAuth": []
           }
         ],
-        "x-response-schema-inferred-from-ui": true
+        "x-response-schema-inferred-from-ui": true,
+        "x-risk": "read-only"
       }
     },
     "/network/ipv4/ipportfilters": {
@@ -1347,7 +1372,8 @@
           {
             "bearerAuth": []
           }
-        ]
+        ],
+        "x-risk": "read-only"
       },
       "post": {
         "operationId": "postNetworkIpv4Ipportfilters",
@@ -1446,7 +1472,8 @@
             }
           }
         },
-        "x-schema-inferred-from-ui": true
+        "x-schema-inferred-from-ui": true,
+        "x-risk": "disruptive"
       }
     },
     "/network/ipv4/ipportfilters/{ruleId}": {
@@ -1486,7 +1513,8 @@
               "type": "integer"
             }
           }
-        ]
+        ],
+        "x-risk": "destructive"
       },
       "patch": {
         "operationId": "patchNetworkIpv4IpportfiltersByRuleid",
@@ -1595,7 +1623,8 @@
             }
           }
         ],
-        "x-schema-inferred-from-ui": true
+        "x-schema-inferred-from-ui": true,
+        "x-risk": "disruptive"
       }
     },
     "/network/ipv6/dhcp": {
@@ -1660,7 +1689,8 @@
             "bearerAuth": []
           }
         ],
-        "x-response-schema-inferred-from-ui": true
+        "x-response-schema-inferred-from-ui": true,
+        "x-risk": "read-only"
       },
       "put": {
         "operationId": "putNetworkIpv6Dhcp",
@@ -1714,7 +1744,8 @@
             }
           }
         },
-        "x-schema-inferred-from-ui": true
+        "x-schema-inferred-from-ui": true,
+        "x-risk": "disruptive"
       }
     },
     "/network/ipv6/firewall": {
@@ -1779,7 +1810,8 @@
             }
           }
         },
-        "x-schema-inferred-from-ui": true
+        "x-schema-inferred-from-ui": true,
+        "x-risk": "disruptive"
       },
       "get": {
         "operationId": "getNetworkIpv6Firewall",
@@ -1831,7 +1863,8 @@
             "bearerAuth": []
           }
         ],
-        "x-response-schema-inferred-from-ui": true
+        "x-response-schema-inferred-from-ui": true,
+        "x-risk": "read-only"
       }
     },
     "/network/ipv6/info": {
@@ -1861,7 +1894,8 @@
           {
             "bearerAuth": []
           }
-        ]
+        ],
+        "x-risk": "read-only"
       }
     },
     "/network/ipv6/ipportfilters": {
@@ -1891,7 +1925,8 @@
           {
             "bearerAuth": []
           }
-        ]
+        ],
+        "x-risk": "read-only"
       },
       "post": {
         "operationId": "postNetworkIpv6Ipportfilters",
@@ -2003,7 +2038,8 @@
             }
           }
         },
-        "x-schema-inferred-from-ui": true
+        "x-schema-inferred-from-ui": true,
+        "x-risk": "disruptive"
       }
     },
     "/network/ipv6/ipportfilters/{ruleId}": {
@@ -2043,7 +2079,8 @@
               "type": "integer"
             }
           }
-        ]
+        ],
+        "x-risk": "destructive"
       },
       "patch": {
         "operationId": "patchNetworkIpv6IpportfiltersByRuleid",
@@ -2165,7 +2202,8 @@
             }
           }
         ],
-        "x-schema-inferred-from-ui": true
+        "x-schema-inferred-from-ui": true,
+        "x-risk": "disruptive"
       }
     },
     "/network/ledlight": {
@@ -2212,7 +2250,8 @@
             "bearerAuth": []
           }
         ],
-        "x-response-schema-inferred-from-ui": true
+        "x-response-schema-inferred-from-ui": true,
+        "x-risk": "read-only"
       },
       "put": {
         "operationId": "putNetworkLedlight",
@@ -2266,7 +2305,8 @@
             }
           }
         },
-        "x-schema-inferred-from-ui": true
+        "x-schema-inferred-from-ui": true,
+        "x-risk": "normal"
       }
     },
     "/network/macfilters": {
@@ -2296,7 +2336,8 @@
           {
             "bearerAuth": []
           }
-        ]
+        ],
+        "x-risk": "read-only"
       },
       "patch": {
         "operationId": "patchNetworkMacfilters",
@@ -2359,7 +2400,8 @@
             }
           }
         },
-        "x-schema-inferred-from-ui": true
+        "x-schema-inferred-from-ui": true,
+        "x-risk": "disruptive"
       }
     },
     "/network/macfilters/{macAddress}": {
@@ -2432,7 +2474,8 @@
             }
           }
         ],
-        "x-schema-inferred-from-ui": true
+        "x-schema-inferred-from-ui": true,
+        "x-risk": "disruptive"
       },
       "delete": {
         "operationId": "deleteNetworkMacfiltersByMacaddress",
@@ -2470,7 +2513,8 @@
               "type": "string"
             }
           }
-        ]
+        ],
+        "x-risk": "destructive"
       }
     },
     "/network/mbu": {
@@ -2500,7 +2544,8 @@
           {
             "bearerAuth": []
           }
-        ]
+        ],
+        "x-risk": "read-only"
       }
     },
     "/network/portforwarding": {
@@ -2592,7 +2637,8 @@
             "bearerAuth": []
           }
         ],
-        "x-response-schema-inferred-from-ui": true
+        "x-response-schema-inferred-from-ui": true,
+        "x-risk": "read-only"
       },
       "post": {
         "operationId": "postNetworkPortforwarding",
@@ -2678,7 +2724,8 @@
             }
           }
         },
-        "x-schema-inferred-from-ui": true
+        "x-schema-inferred-from-ui": true,
+        "x-risk": "disruptive"
       }
     },
     "/network/portforwarding/{ruleId}": {
@@ -2718,7 +2765,8 @@
               "type": "integer"
             }
           }
-        ]
+        ],
+        "x-risk": "destructive"
       }
     },
     "/network/porttriggers": {
@@ -2816,7 +2864,8 @@
             "bearerAuth": []
           }
         ],
-        "x-response-schema-inferred-from-ui": true
+        "x-response-schema-inferred-from-ui": true,
+        "x-risk": "read-only"
       },
       "post": {
         "operationId": "postNetworkPorttriggers",
@@ -2908,7 +2957,8 @@
             "description": "Hub API error response."
           }
         },
-        "x-schema-inferred-from-ui": true
+        "x-schema-inferred-from-ui": true,
+        "x-risk": "disruptive"
       }
     },
     "/network/porttriggers/{id}": {
@@ -2948,7 +2998,8 @@
               "type": "integer"
             }
           }
-        ]
+        ],
+        "x-risk": "destructive"
       },
       "patch": {
         "operationId": "patchNetworkPorttriggersById",
@@ -3050,7 +3101,8 @@
             }
           }
         ],
-        "x-schema-inferred-from-ui": true
+        "x-schema-inferred-from-ui": true,
+        "x-risk": "disruptive"
       }
     },
     "/network/reservedipaddresses": {
@@ -3105,7 +3157,8 @@
             "bearerAuth": []
           }
         ],
-        "x-response-schema-inferred-from-ui": true
+        "x-response-schema-inferred-from-ui": true,
+        "x-risk": "read-only"
       },
       "put": {
         "operationId": "putNetworkReservedipaddresses",
@@ -3168,7 +3221,8 @@
             }
           }
         },
-        "x-schema-inferred-from-ui": true
+        "x-schema-inferred-from-ui": true,
+        "x-risk": "disruptive"
       }
     },
     "/network/reservedipaddresses/{mac}": {
@@ -3208,7 +3262,8 @@
               "type": "string"
             }
           }
-        ]
+        ],
+        "x-risk": "destructive"
       }
     },
     "/network/staticip": {
@@ -3238,7 +3293,8 @@
           {
             "bearerAuth": []
           }
-        ]
+        ],
+        "x-risk": "read-only"
       }
     },
     "/network/upnp": {
@@ -3283,7 +3339,8 @@
             "bearerAuth": []
           }
         ],
-        "x-response-schema-inferred-from-ui": true
+        "x-response-schema-inferred-from-ui": true,
+        "x-risk": "read-only"
       },
       "put": {
         "operationId": "putNetworkUpnp",
@@ -3337,7 +3394,8 @@
             }
           }
         },
-        "x-schema-inferred-from-ui": true
+        "x-schema-inferred-from-ui": true,
+        "x-risk": "disruptive"
       }
     },
     "/network/vmb": {
@@ -3367,7 +3425,8 @@
           {
             "bearerAuth": []
           }
-        ]
+        ],
+        "x-risk": "read-only"
       },
       "put": {
         "operationId": "putNetworkVmb",
@@ -3431,7 +3490,8 @@
             }
           }
         },
-        "x-schema-inferred-from-ui": true
+        "x-schema-inferred-from-ui": true,
+        "x-risk": "disruptive"
       }
     },
     "/pon/configuration": {
@@ -3461,7 +3521,8 @@
           {
             "bearerAuth": []
           }
-        ]
+        ],
+        "x-risk": "read-only"
       }
     },
     "/pon/eventlog": {
@@ -3491,7 +3552,8 @@
           {
             "bearerAuth": []
           }
-        ]
+        ],
+        "x-risk": "read-only"
       }
     },
     "/pon/state": {
@@ -3521,7 +3583,8 @@
           {
             "bearerAuth": []
           }
-        ]
+        ],
+        "x-risk": "read-only"
       }
     },
     "/pon/staticip": {
@@ -3551,7 +3614,8 @@
           {
             "bearerAuth": []
           }
-        ]
+        ],
+        "x-risk": "read-only"
       }
     },
     "/pon/status": {
@@ -3581,7 +3645,8 @@
           {
             "bearerAuth": []
           }
-        ]
+        ],
+        "x-risk": "read-only"
       }
     },
     "/system/diagnostics/ping/job/{jobId}": {
@@ -3621,7 +3686,8 @@
               "type": "integer"
             }
           }
-        ]
+        ],
+        "x-risk": "read-only"
       },
       "delete": {
         "operationId": "deleteSystemDiagnosticsPingJobByJobid",
@@ -3659,7 +3725,8 @@
               "type": "integer"
             }
           }
-        ]
+        ],
+        "x-risk": "destructive"
       }
     },
     "/system/diagnostics/ping/jobs": {
@@ -3737,7 +3804,8 @@
             }
           }
         },
-        "x-schema-inferred-from-ui": true
+        "x-schema-inferred-from-ui": true,
+        "x-risk": "normal"
       }
     },
     "/system/diagnostics/traceroute/job/{jobId}": {
@@ -3777,7 +3845,8 @@
               "type": "integer"
             }
           }
-        ]
+        ],
+        "x-risk": "destructive"
       },
       "get": {
         "operationId": "getSystemDiagnosticsTracerouteJobByJobid",
@@ -3815,7 +3884,8 @@
               "type": "integer"
             }
           }
-        ]
+        ],
+        "x-risk": "read-only"
       }
     },
     "/system/diagnostics/traceroute/jobs": {
@@ -3856,7 +3926,8 @@
             },
             "description": "The UI polls with stateOnly=true."
           }
-        ]
+        ],
+        "x-risk": "read-only"
       },
       "post": {
         "operationId": "postSystemDiagnosticsTracerouteJobs",
@@ -3933,7 +4004,8 @@
             }
           }
         },
-        "x-schema-inferred-from-ui": true
+        "x-schema-inferred-from-ui": true,
+        "x-risk": "normal"
       }
     },
     "/system/factoryreset": {
@@ -3992,7 +4064,8 @@
             }
           }
         },
-        "x-schema-inferred-from-ui": true
+        "x-schema-inferred-from-ui": true,
+        "x-risk": "destructive"
       }
     },
     "/system/firstinstall": {
@@ -4022,7 +4095,8 @@
           {
             "bearerAuth": []
           }
-        ]
+        ],
+        "x-risk": "read-only"
       },
       "put": {
         "operationId": "putSystemFirstinstall",
@@ -4079,7 +4153,8 @@
             }
           }
         },
-        "x-schema-inferred-from-ui": true
+        "x-schema-inferred-from-ui": true,
+        "x-risk": "destructive"
       }
     },
     "/system/gateway/provisioning": {
@@ -4109,7 +4184,8 @@
           {
             "bearerAuth": []
           }
-        ]
+        ],
+        "x-risk": "read-only"
       }
     },
     "/system/info": {
@@ -4160,7 +4236,8 @@
         "x-live-verified-on": {
           "firmware": "LG-RDK_13.7.3-2509.5",
           "date": "2026-12-15"
-        }
+        },
+        "x-risk": "read-only"
       }
     },
     "/system/info_": {
@@ -4190,7 +4267,8 @@
           {
             "bearerAuth": []
           }
-        ]
+        ],
+        "x-risk": "read-only"
       }
     },
     "/system/languages": {
@@ -4220,7 +4298,8 @@
           {
             "bearerAuth": []
           }
-        ]
+        ],
+        "x-risk": "read-only"
       }
     },
     "/system/localization": {
@@ -4250,7 +4329,8 @@
           {
             "bearerAuth": []
           }
-        ]
+        ],
+        "x-risk": "read-only"
       }
     },
     "/system/modemmode": {
@@ -4280,7 +4360,8 @@
           {
             "bearerAuth": []
           }
-        ]
+        ],
+        "x-risk": "read-only"
       },
       "put": {
         "operationId": "putSystemModemmode",
@@ -4337,7 +4418,8 @@
             }
           }
         },
-        "x-schema-inferred-from-ui": true
+        "x-schema-inferred-from-ui": true,
+        "x-risk": "disruptive"
       }
     },
     "/system/reboot": {
@@ -4399,7 +4481,8 @@
             }
           }
         },
-        "x-schema-inferred-from-ui": true
+        "x-schema-inferred-from-ui": true,
+        "x-risk": "disruptive"
       }
     },
     "/system/softwareupdate": {
@@ -4429,7 +4512,8 @@
           {
             "bearerAuth": []
           }
-        ]
+        ],
+        "x-risk": "read-only"
       }
     },
     "/system/ui/cloudui": {
@@ -4459,7 +4543,8 @@
           {
             "bearerAuth": []
           }
-        ]
+        ],
+        "x-risk": "read-only"
       }
     },
     "/system/ui/defaults": {
@@ -4489,7 +4574,8 @@
           {
             "bearerAuth": []
           }
-        ]
+        ],
+        "x-risk": "read-only"
       }
     },
     "/system/ui/screens": {
@@ -4519,7 +4605,8 @@
           {
             "bearerAuth": []
           }
-        ]
+        ],
+        "x-risk": "read-only"
       }
     },
     "/user/login": {
@@ -4563,7 +4650,8 @@
           {
             "bearerAuth": []
           }
-        ]
+        ],
+        "x-risk": "read-only"
       },
       "post": {
         "operationId": "postUserLogin",
@@ -4627,7 +4715,8 @@
             "description": "Hub API error response."
           }
         },
-        "x-schema-inferred-from-ui": true
+        "x-schema-inferred-from-ui": true,
+        "x-risk": "normal"
       }
     },
     "/user/{userId}/language": {
@@ -4696,7 +4785,8 @@
             }
           }
         ],
-        "x-schema-inferred-from-ui": true
+        "x-schema-inferred-from-ui": true,
+        "x-risk": "normal"
       },
       "get": {
         "operationId": "getUser{Userid}Language",
@@ -4746,7 +4836,8 @@
               "type": "integer"
             }
           }
-        ]
+        ],
+        "x-risk": "read-only"
       }
     },
     "/user/{userId}/password": {
@@ -4819,7 +4910,8 @@
             }
           }
         ],
-        "x-schema-inferred-from-ui": true
+        "x-schema-inferred-from-ui": true,
+        "x-risk": "destructive"
       },
       "put": {
         "operationId": "putUserByUseridPassword",
@@ -4886,7 +4978,8 @@
             }
           }
         ],
-        "x-schema-inferred-from-ui": true
+        "x-schema-inferred-from-ui": true,
+        "x-risk": "destructive"
       }
     },
     "/user/{userId}/token/{token}": {
@@ -4926,7 +5019,8 @@
           "default": {
             "description": "Hub API error response."
           }
-        }
+        },
+        "x-risk": "destructive"
       }
     },
     "/user/{userId}/tokens": {
@@ -5007,7 +5101,8 @@
             }
           }
         ],
-        "x-schema-inferred-from-ui": true
+        "x-schema-inferred-from-ui": true,
+        "x-risk": "destructive"
       }
     },
     "/wifi/band2g/config": {
@@ -5090,7 +5185,8 @@
             "bearerAuth": []
           }
         ],
-        "x-response-schema-inferred-from-ui": true
+        "x-response-schema-inferred-from-ui": true,
+        "x-risk": "read-only"
       },
       "patch": {
         "operationId": "patchWifiBand2GConfig",
@@ -5182,7 +5278,8 @@
             }
           }
         },
-        "x-schema-inferred-from-ui": true
+        "x-schema-inferred-from-ui": true,
+        "x-risk": "disruptive"
       }
     },
     "/wifi/band2g/defaults": {
@@ -5212,7 +5309,8 @@
           {
             "bearerAuth": []
           }
-        ]
+        ],
+        "x-risk": "read-only"
       }
     },
     "/wifi/band2g/guest/config": {
@@ -5242,7 +5340,8 @@
           {
             "bearerAuth": []
           }
-        ]
+        ],
+        "x-risk": "read-only"
       },
       "patch": {
         "operationId": "patchWifiBand2GGuestConfig",
@@ -5312,7 +5411,8 @@
             }
           }
         },
-        "x-schema-inferred-from-ui": true
+        "x-schema-inferred-from-ui": true,
+        "x-risk": "disruptive"
       }
     },
     "/wifi/band2g/state": {
@@ -5342,7 +5442,8 @@
           {
             "bearerAuth": []
           }
-        ]
+        ],
+        "x-risk": "read-only"
       }
     },
     "/wifi/band2g/wps/config": {
@@ -5387,7 +5488,8 @@
             "bearerAuth": []
           }
         ],
-        "x-response-schema-inferred-from-ui": true
+        "x-response-schema-inferred-from-ui": true,
+        "x-risk": "read-only"
       },
       "put": {
         "operationId": "putWifiBand2GWpsConfig",
@@ -5453,7 +5555,8 @@
             }
           }
         },
-        "x-schema-inferred-from-ui": true
+        "x-schema-inferred-from-ui": true,
+        "x-risk": "disruptive"
       }
     },
     "/wifi/band2g/wps/pairing/jobs": {
@@ -5506,7 +5609,8 @@
             }
           }
         },
-        "x-schema-inferred-from-ui": true
+        "x-schema-inferred-from-ui": true,
+        "x-risk": "disruptive"
       }
     },
     "/wifi/band2g/wps/pairing/jobs/{jobId}": {
@@ -5558,7 +5662,8 @@
               "type": "string"
             }
           }
-        ]
+        ],
+        "x-risk": "read-only"
       },
       "delete": {
         "operationId": "deleteWifiBand2GWpsPairingJobs{Jobid}",
@@ -5597,7 +5702,8 @@
               "type": "string"
             }
           }
-        ]
+        ],
+        "x-risk": "destructive"
       }
     },
     "/wifi/band5g/config": {
@@ -5680,7 +5786,8 @@
             "bearerAuth": []
           }
         ],
-        "x-response-schema-inferred-from-ui": true
+        "x-response-schema-inferred-from-ui": true,
+        "x-risk": "read-only"
       },
       "patch": {
         "operationId": "patchWifiBand5GConfig",
@@ -5772,7 +5879,8 @@
             }
           }
         },
-        "x-schema-inferred-from-ui": true
+        "x-schema-inferred-from-ui": true,
+        "x-risk": "disruptive"
       }
     },
     "/wifi/band5g/guest/config": {
@@ -5802,7 +5910,8 @@
           {
             "bearerAuth": []
           }
-        ]
+        ],
+        "x-risk": "read-only"
       },
       "patch": {
         "operationId": "patchWifiBand5GGuestConfig",
@@ -5872,7 +5981,8 @@
             }
           }
         },
-        "x-schema-inferred-from-ui": true
+        "x-schema-inferred-from-ui": true,
+        "x-risk": "disruptive"
       }
     },
     "/wifi/band5g/state": {
@@ -5902,7 +6012,8 @@
           {
             "bearerAuth": []
           }
-        ]
+        ],
+        "x-risk": "read-only"
       }
     },
     "/wifi/band5g/wps/config": {
@@ -5947,7 +6058,8 @@
             "bearerAuth": []
           }
         ],
-        "x-response-schema-inferred-from-ui": true
+        "x-response-schema-inferred-from-ui": true,
+        "x-risk": "read-only"
       },
       "put": {
         "operationId": "putWifiBand5GWpsConfig",
@@ -6013,7 +6125,8 @@
             }
           }
         },
-        "x-schema-inferred-from-ui": true
+        "x-schema-inferred-from-ui": true,
+        "x-risk": "disruptive"
       }
     },
     "/wifi/band5g/wps/pairing/jobs": {
@@ -6066,7 +6179,8 @@
             }
           }
         },
-        "x-schema-inferred-from-ui": true
+        "x-schema-inferred-from-ui": true,
+        "x-risk": "disruptive"
       }
     },
     "/wifi/band5g/wps/pairing/jobs/{jobId}": {
@@ -6118,7 +6232,8 @@
               "type": "string"
             }
           }
-        ]
+        ],
+        "x-risk": "read-only"
       },
       "delete": {
         "operationId": "deleteWifiBand5GWpsPairingJobs{Jobid}",
@@ -6157,7 +6272,8 @@
               "type": "string"
             }
           }
-        ]
+        ],
+        "x-risk": "destructive"
       }
     },
     "/wifi/capabilities": {
@@ -6187,7 +6303,8 @@
           {
             "bearerAuth": []
           }
-        ]
+        ],
+        "x-risk": "read-only"
       }
     },
     "/wifi/smartmode": {
@@ -6217,7 +6334,8 @@
           {
             "bearerAuth": []
           }
-        ]
+        ],
+        "x-risk": "read-only"
       },
       "put": {
         "operationId": "putWifiSmartmode",
@@ -6274,7 +6392,8 @@
             }
           }
         },
-        "x-schema-inferred-from-ui": true
+        "x-schema-inferred-from-ui": true,
+        "x-risk": "disruptive"
       }
     }
   },

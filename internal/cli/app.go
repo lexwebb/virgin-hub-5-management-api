@@ -78,7 +78,8 @@ func New() *cli.Command {
 				&cli.StringFlag{Name: "body", Usage: "JSON request body"},
 				&cli.StringFlag{Name: "body-file", Usage: "Read JSON request body from a file"},
 				&cli.BoolFlag{Name: "apply", Usage: "Send the request (without this flag, only validate)"},
-				&cli.BoolFlag{Name: "confirm-destructive", Usage: "Confirm DELETE, reboot, factory reset, or modem mode changes"},
+				&cli.BoolFlag{Name: "confirm-disruption", Usage: "Confirm a change the spec marks as connectivity-disrupting"},
+				&cli.BoolFlag{Name: "confirm-destructive", Usage: "Confirm a change the spec marks as destructive"},
 			}, Action: runSet},
 			{Name: "endpoints", Usage: "List documented Hub API operations", Action: listEndpoints},
 		},
@@ -86,7 +87,7 @@ func New() *cli.Command {
 }
 
 func printEndpoint(ctx context.Context, cmd *cli.Command, path string) error {
-	if err := apispec.Validate("GET", path, nil); err != nil {
+	if _, err := apispec.Validate("GET", path, nil); err != nil {
 		return err
 	}
 	client, err := newSession(ctx, cmd)
@@ -122,6 +123,9 @@ func runSet(ctx context.Context, cmd *cli.Command) error {
 		return errors.New("set method must be POST, PUT, PATCH, or DELETE")
 	}
 	path := cmd.Args().Get(1)
+	if strings.SplitN(path, "?", 2)[0] == "/network/ipv4/dhcp" {
+		return errors.New("use `hub5 dhcp set` for IPv4 DHCP changes; it performs additional live range checks and requires disruption confirmation")
+	}
 	if cmd.IsSet("body") && cmd.IsSet("body-file") {
 		return errors.New("choose either --body or --body-file")
 	}
@@ -136,19 +140,24 @@ func runSet(ctx context.Context, cmd *cli.Command) error {
 		}
 		body = data
 	}
-	if err := apispec.Validate(method, path, body); err != nil {
+	risk, err := apispec.Validate(method, path, body)
+	if err != nil {
 		return err
 	}
-	destructive := method == "DELETE" || path == "/system/reboot" || path == "/system/factoryreset" || path == "/system/modemmode"
 	if !cmd.Bool("apply") {
-		if destructive {
-			_, err := fmt.Fprintf(cmd.Writer, "Valid %s request for %s. Dry run only; add --apply --confirm-destructive to send it.\n", method, path)
-			return err
+		requirement := "add --apply to send it"
+		if risk == "disruptive" {
+			requirement = "add --apply --confirm-disruption to send it"
+		} else if risk == "destructive" {
+			requirement = "add --apply --confirm-destructive to send it"
 		}
-		_, err := fmt.Fprintf(cmd.Writer, "Valid %s request for %s. Dry run only; add --apply to send it.\n", method, path)
+		_, err := fmt.Fprintf(cmd.Writer, "Valid %s request for %s (risk: %s). Dry run only; %s.\n", method, path, risk, requirement)
 		return err
 	}
-	if destructive && !cmd.Bool("confirm-destructive") {
+	if risk == "disruptive" && !cmd.Bool("confirm-disruption") {
+		return errors.New("refusing disruptive request without --confirm-disruption")
+	}
+	if risk == "destructive" && !cmd.Bool("confirm-destructive") {
 		return errors.New("refusing destructive request without --confirm-destructive")
 	}
 	client, err := newSession(ctx, cmd)
@@ -188,7 +197,7 @@ func listEndpoints(_ context.Context, cmd *cli.Command) error {
 		return endpoints[i].Path < endpoints[j].Path
 	})
 	for _, endpoint := range endpoints {
-		if _, err := fmt.Fprintf(cmd.Writer, "%-6s %-48s %s\n", endpoint.Method, endpoint.Path, endpoint.Summary); err != nil {
+		if _, err := fmt.Fprintf(cmd.Writer, "%-6s %-14s %-48s %s\n", endpoint.Method, endpoint.Risk, endpoint.Path, endpoint.Summary); err != nil {
 			return err
 		}
 	}

@@ -166,10 +166,13 @@ func (c *Client) Request(ctx context.Context, method, path string, body json.Raw
 	if err := validateAPIPath(path); err != nil {
 		return nil, err
 	}
+	if method == http.MethodPut && strings.SplitN(path, "?", 2)[0] == "/network/ipv4/dhcp" {
+		return nil, errors.New("use SetIPv4DHCP for IPv4 DHCP changes; the generic request method does not perform DHCP-specific safety checks")
+	}
 	if method == http.MethodGet && len(body) > 0 {
 		return nil, errors.New("GET requests cannot include a body")
 	}
-	if err := apispec.Validate(method, path, body); err != nil {
+	if _, err := apispec.Validate(method, path, body); err != nil {
 		return nil, err
 	}
 	var payload any

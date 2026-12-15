@@ -25,6 +25,7 @@ type Endpoint struct {
 	OperationID string
 	Summary     string
 	Tags        []string
+	Risk        string
 }
 
 type catalog struct {
@@ -66,18 +67,18 @@ func load() (*catalog, error) {
 
 // Validate checks a method, path, query, path parameters, and JSON body against
 // the embedded OpenAPI document before any request is sent to the Hub.
-func Validate(method, path string, body []byte) error {
+func Validate(method, path string, body []byte) (string, error) {
 	c, err := load()
 	if err != nil {
-		return err
+		return "", err
 	}
 	method = strings.ToUpper(method)
 	if !strings.HasPrefix(path, "/") || strings.HasPrefix(path, "//") {
-		return fmt.Errorf("API path must start with one slash")
+		return "", fmt.Errorf("API path must start with one slash")
 	}
 	u, err := url.Parse("https://hub5.invalid/rest/v1" + path)
 	if err != nil || u.Host != "hub5.invalid" {
-		return fmt.Errorf("invalid API path %q", path)
+		return "", fmt.Errorf("invalid API path %q", path)
 	}
 	var bodyReader *bytes.Reader
 	if body != nil {
@@ -91,11 +92,11 @@ func Validate(method, path string, body []byte) error {
 		request.Header.Set("Content-Type", "application/json")
 	}
 	if err != nil {
-		return fmt.Errorf("build request for OpenAPI validation: %w", err)
+		return "", fmt.Errorf("build request for OpenAPI validation: %w", err)
 	}
 	route, pathParams, err := c.router.FindRoute(request)
 	if err != nil {
-		return fmt.Errorf("no documented %s operation for %s: %w", method, path, err)
+		return "", fmt.Errorf("no documented %s operation for %s: %w", method, path, err)
 	}
 	input := &openapi3filter.RequestValidationInput{
 		Request:    request,
@@ -108,9 +109,13 @@ func Validate(method, path string, body []byte) error {
 		},
 	}
 	if err := openapi3filter.ValidateRequest(context.Background(), input); err != nil {
-		return fmt.Errorf("request does not match the OpenAPI spec: %w", err)
+		return "", fmt.Errorf("request does not match the OpenAPI spec: %w", err)
 	}
-	return nil
+	risk, ok := route.Operation.Extensions["x-risk"].(string)
+	if !ok || (risk != "read-only" && risk != "normal" && risk != "disruptive" && risk != "destructive") {
+		return "", fmt.Errorf("OpenAPI operation %s %s has no valid x-risk label", method, route.Path)
+	}
+	return risk, nil
 }
 
 // Endpoints returns the operations documented by the embedded OpenAPI file.
@@ -128,8 +133,16 @@ func Endpoints() ([]Endpoint, error) {
 				OperationID: operation.OperationID,
 				Summary:     operation.Summary,
 				Tags:        append([]string(nil), operation.Tags...),
+				Risk:        riskLabel(operation),
 			})
 		}
 	}
 	return endpoints, nil
+}
+
+func riskLabel(operation *openapi3.Operation) string {
+	if risk, ok := operation.Extensions["x-risk"].(string); ok {
+		return risk
+	}
+	return "unlabeled"
 }

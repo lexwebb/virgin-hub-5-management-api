@@ -42,11 +42,13 @@ GitHub Actions builds Linux, macOS, and Windows archives for amd64 and arm64 on 
 ./dist/hub5 endpoints
 ```
 
-`hub5 get PATH` and `hub5 set METHOD PATH` use the embedded OpenAPI document to match the operation and validate path/query parameters and JSON request bodies. `set` previews validation without sending a request; add `--apply` to send it. `DELETE`, reboot, factory reset, and modem mode changes also require `--confirm-destructive`. Run `hub5 endpoints` to list the documented operations.
+`hub5 get PATH` and `hub5 set METHOD PATH` use the embedded OpenAPI document to match the operation and validate path/query parameters and JSON request bodies. Each operation has an `x-risk` label (`read-only`, `normal`, `disruptive`, or `destructive`); `set` uses that label to decide which confirmation flag is required. It previews validation without sending a request; add `--apply` to send a normal write, `--confirm-disruption` for disruptive changes, or `--confirm-destructive` for destructive changes. Run `hub5 endpoints` to list operations and risk labels.
+
+Generic `set` refuses IPv4 DHCP writes and directs users to `dhcp set`, which also checks the proposed pool against the Hub's current allowed and blocked ranges.
 
 ```sh
 ./dist/hub5 set PUT /network/dns --body-file dns.json
-./dist/hub5 set PUT /network/dns --body-file dns.json --apply
+./dist/hub5 set PUT /network/dns --body-file dns.json --apply --confirm-disruption
 ```
 
 Use `--body-file` for sensitive values so JSON does not end up in shell history or process listings.
@@ -78,4 +80,4 @@ The default URL is `https://192.168.0.1/rest/v1`; override it with `--url` or `H
 go build ./cmd/hub5
 ```
 
-The API is unofficial, firmware-specific, and may change. Configuration writes are limited to IPv4 DHCP settings.
+The API is unofficial, firmware-specific, and may change. The DHCP command provides extra live range validation; other writes use the request validation and risk labels in the OpenAPI spec.

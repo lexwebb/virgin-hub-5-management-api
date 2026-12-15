@@ -34,6 +34,7 @@ chocolateys:
     bug_tracker_url: https://github.com/lexwebb/virgin-hub-5-management-api/issues
     summary: Unofficial CLI for the local Virgin Media Hub 5 management API
     description: Unofficial CLI for the local Virgin Media Hub 5 management API
+    url_template: https://github.com/lexwebb/virgin-hub-5-management-api/releases/download/{{ .Tag }}/{{ .ArtifactName }}
     api_key: '{{ .Env.CHOCOLATEY_API_KEY }}'
     skip_publish: true
 

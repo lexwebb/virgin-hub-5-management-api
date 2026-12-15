@@ -92,6 +92,8 @@ archives:
 
 checksum:
   name_template: checksums.txt
+  extra_files:
+    - glob: dist/*.snap
 
 changelog:
   use: github-native
@@ -103,6 +105,8 @@ release:
   draft: false
   prerelease: auto
   mode: replace
+  extra_files:
+    - glob: dist/*.snap
 
 homebrew_casks:
   - name: hub5

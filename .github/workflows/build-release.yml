@@ -107,5 +107,9 @@ jobs:
           GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
           RELEASE_TAG: ${{ github.ref_name }}
         run: |
-          $assets = Get-ChildItem dist -Filter *.nupkg -Recurse | ForEach-Object { $_.FullName }
-          gh release upload $env:RELEASE_TAG @assets --clobber
+          $package = Get-ChildItem dist -Filter *.nupkg -Recurse | Select-Object -First 1
+          if ($null -eq $package) { throw 'Chocolatey package was not generated' }
+          gh release download $env:RELEASE_TAG --pattern checksums.txt --dir dist
+          $hash = (Get-FileHash $package.FullName -Algorithm SHA256).Hash.ToLower()
+          Add-Content -Encoding utf8 -Path dist/checksums.txt -Value "$hash  $($package.Name)"
+          gh release upload $env:RELEASE_TAG $package.FullName dist/checksums.txt --clobber

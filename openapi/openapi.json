@@ -2228,9 +2228,7 @@
                           "type": "string"
                         },
                         "brightness": {
-                          "type": "integer",
-                          "minimum": 0,
-                          "maximum": 100
+                          "type": "string"
                         }
                       },
                       "additionalProperties": true
@@ -2250,7 +2248,10 @@
             "bearerAuth": []
           }
         ],
-        "x-response-schema-inferred-from-ui": true,
+        "x-live-verified-on": {
+          "firmware": "LG-RDK_13.7.3-2509.5",
+          "date": "2026-12-15"
+        },
         "x-risk": "read-only"
       },
       "put": {
@@ -3114,7 +3115,7 @@
         ],
         "responses": {
           "200": {
-            "description": "Successful response. Verified against a Hub 5 running firmware LG-RDK_13.7.3-2509.5 on 2026-12-15.",
+            "description": "Successful response; response schema not exhaustively captured.",
             "content": {
               "application/json": {
                 "schema": {
@@ -5133,7 +5134,7 @@
                               "type": "string"
                             },
                             "channelMode": {
-                              "type": "string"
+                              "type": "boolean"
                             },
                             "channelNumber": {
                               "type": "integer",
@@ -5185,7 +5186,10 @@
             "bearerAuth": []
           }
         ],
-        "x-response-schema-inferred-from-ui": true,
+        "x-live-verified-on": {
+          "firmware": "LG-RDK_13.7.3-2509.5",
+          "date": "2026-12-15"
+        },
         "x-risk": "read-only"
       },
       "patch": {
@@ -5734,7 +5738,7 @@
                               "type": "string"
                             },
                             "channelMode": {
-                              "type": "string"
+                              "type": "boolean"
                             },
                             "channelNumber": {
                               "type": "integer",
@@ -5786,7 +5790,10 @@
             "bearerAuth": []
           }
         ],
-        "x-response-schema-inferred-from-ui": true,
+        "x-live-verified-on": {
+          "firmware": "LG-RDK_13.7.3-2509.5",
+          "date": "2026-12-15"
+        },
         "x-risk": "read-only"
       },
       "patch": {

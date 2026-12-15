@@ -154,6 +154,63 @@ func (c *Client) Get(ctx context.Context, path string) (json.RawMessage, error) 
 	return raw, nil
 }
 
+// IPv4DHCPSettings is the Hub's current DHCP configuration and address filters.
+type IPv4DHCPSettings struct {
+	Enable     bool                `json:"enable"`
+	MinAddress string              `json:"minAddress"`
+	MaxAddress string              `json:"maxAddress"`
+	SubnetMask string              `json:"subnetMask"`
+	LeaseTime  int                 `json:"leaseTime"`
+	MaxIPs     int                 `json:"maxIps"`
+	AllowedIPs []DHCPAllowedSubnet `json:"allowedIps"`
+	BlockedIPs []DHCPBlockedSubnet `json:"blockedIps"`
+}
+
+// DHCPAllowedSubnet describes a LAN subnet in which the Hub may lease addresses.
+type DHCPAllowedSubnet struct {
+	IP   string `json:"lanAllowedSubnetIp"`
+	Mask string `json:"lanAllowedSubnetMask"`
+}
+
+// DHCPBlockedSubnet describes an address range excluded from DHCP use.
+type DHCPBlockedSubnet struct {
+	IP   string `json:"lanBlockedSubnetIp"`
+	Mask string `json:"lanBlockedSubnetMask"`
+}
+
+// IPv4DHCPConfig is the writable IPv4 DHCP configuration accepted by the Hub.
+type IPv4DHCPConfig struct {
+	Enable     bool   `json:"enable"`
+	MinAddress string `json:"minAddress"`
+	MaxAddress string `json:"maxAddress"`
+	SubnetMask string `json:"subnetMask"`
+	LeaseTime  int    `json:"leaseTime"`
+}
+
+// IPv4DHCP reads the current IPv4 DHCP configuration.
+func (c *Client) IPv4DHCP(ctx context.Context) (IPv4DHCPSettings, error) {
+	token := c.sessionToken()
+	if token == "" {
+		return IPv4DHCPSettings{}, errors.New("not logged in")
+	}
+	var response struct {
+		DHCP IPv4DHCPSettings `json:"dhcp"`
+	}
+	if err := c.request(ctx, http.MethodGet, "/network/ipv4/dhcp", nil, token, &response); err != nil {
+		return IPv4DHCPSettings{}, err
+	}
+	return response.DHCP, nil
+}
+
+// SetIPv4DHCP writes the full IPv4 DHCP configuration. Callers should validate
+// the proposed range and warn about connectivity loss before invoking this.
+func (c *Client) SetIPv4DHCP(ctx context.Context, config IPv4DHCPConfig) error {
+	if c.sessionToken() == "" {
+		return errors.New("not logged in")
+	}
+	return c.request(ctx, http.MethodPut, "/network/ipv4/dhcp", map[string]IPv4DHCPConfig{"dhcp": config}, c.sessionToken(), nil)
+}
+
 // CloseIdleConnections releases reusable transport connections.
 func (c *Client) CloseIdleConnections() {
 	c.http.CloseIdleConnections()

@@ -32,9 +32,24 @@ func New() *cli.Command {
 			{Name: "info", Usage: "Show Hub model and firmware information", Action: func(ctx context.Context, cmd *cli.Command) error {
 				return printEndpoint(ctx, cmd, "/system/info")
 			}},
-			{Name: "dhcp", Usage: "Show IPv4 DHCP server settings", Action: func(ctx context.Context, cmd *cli.Command) error {
+			{Name: "dhcp", Usage: "Show or configure IPv4 DHCP settings", Action: func(ctx context.Context, cmd *cli.Command) error {
 				return printEndpoint(ctx, cmd, "/network/ipv4/dhcp")
-			}},
+			}, Commands: []*cli.Command{{
+				Name:      "set",
+				Usage:     "Preview or apply IPv4 DHCP settings",
+				ArgsUsage: "",
+				Flags: []cli.Flag{
+					&cli.StringFlag{Name: "start-address", Usage: "First address in the DHCP pool"},
+					&cli.StringFlag{Name: "end-address", Usage: "Last address in the DHCP pool"},
+					&cli.StringFlag{Name: "subnet-mask", Usage: "IPv4 subnet mask"},
+					&cli.IntFlag{Name: "lease-seconds", Usage: "DHCP lease time in seconds (120 to 604800)"},
+					&cli.BoolFlag{Name: "enable", Usage: "Enable the DHCP server"},
+					&cli.BoolFlag{Name: "disable", Usage: "Disable the DHCP server"},
+					&cli.BoolFlag{Name: "apply", Usage: "Send the change (without this flag, only preview)"},
+					&cli.BoolFlag{Name: "confirm-disruption", Usage: "Confirm pool/subnet changes that can interrupt connectivity and delete related rules"},
+				},
+				Action: runDHCPSet,
+			}}},
 			{Name: "devices", Usage: "List connected or known devices", Flags: []cli.Flag{
 				&cli.BoolFlag{Name: "all", Usage: "Include devices that are not currently connected"},
 			}, Action: func(ctx context.Context, cmd *cli.Command) error {
@@ -59,32 +74,11 @@ func New() *cli.Command {
 }
 
 func printEndpoint(ctx context.Context, cmd *cli.Command, path string) error {
-	password, err := password(cmd.ErrWriter)
-	if err != nil {
-		return err
-	}
-
-	client, err := hub5.New(hub5.Options{
-		BaseURL:     cmd.String("url"),
-		CACertFile:  cmd.String("ca-cert"),
-		InsecureTLS: cmd.Bool("insecure"),
-	})
+	client, err := newSession(ctx, cmd)
 	if err != nil {
 		return err
 	}
 	defer client.CloseIdleConnections()
-	if err := client.Login(ctx, password); err != nil {
-		var apiErr *hub5.APIError
-		if errors.As(err, &apiErr) && apiErr.StatusCode == 503 {
-			switch apiErr.ErrorCode {
-			case "65545":
-				return fmt.Errorf("%w; another Hub admin session is active; log it out or wait for it to expire", err)
-			case "65546":
-				return fmt.Errorf("%w; Virgin Media support is connected to the Hub", err)
-			}
-		}
-		return err
-	}
 
 	result, requestErr := client.Get(ctx, path)
 	logoutCtx, cancel := context.WithTimeout(context.Background(), 4*time.Second)
@@ -100,6 +94,31 @@ func printEndpoint(ctx context.Context, cmd *cli.Command, path string) error {
 		return fmt.Errorf("read succeeded, but could not release the Hub admin session: %w", logoutErr)
 	}
 	return writeJSON(cmd.Writer, result)
+}
+
+func newSession(ctx context.Context, cmd *cli.Command) (*hub5.Client, error) {
+	secret, err := password(cmd.ErrWriter)
+	if err != nil {
+		return nil, err
+	}
+	client, err := hub5.New(hub5.Options{BaseURL: cmd.String("url"), CACertFile: cmd.String("ca-cert"), InsecureTLS: cmd.Bool("insecure")})
+	if err != nil {
+		return nil, err
+	}
+	if err := client.Login(ctx, secret); err != nil {
+		client.CloseIdleConnections()
+		var apiErr *hub5.APIError
+		if errors.As(err, &apiErr) && apiErr.StatusCode == 503 {
+			switch apiErr.ErrorCode {
+			case "65545":
+				return nil, fmt.Errorf("%w; another Hub admin session is active; log it out or wait for it to expire", err)
+			case "65546":
+				return nil, fmt.Errorf("%w; Virgin Media support is connected to the Hub", err)
+			}
+		}
+		return nil, err
+	}
+	return client, nil
 }
 
 func password(stderr io.Writer) (string, error) {

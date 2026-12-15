@@ -6,7 +6,7 @@ An unofficial, local-network management API for the Virgin Media Hub 5 (Sagemcom
 
 The [`openapi/openapi.json`](openapi/openapi.json) spec was extracted from the Hub 5 admin UI JavaScript bundle. It lists 82 paths and 119 operations. Request bodies and selected responses are inferred from how the UI constructs requests and reads responses; they have not all been verified against authenticated API traffic.
 
-The public Go package and `hub5` CLI currently support authenticated read-only requests for system info, IPv4 DHCP settings, connected devices, and arbitrary GET paths. The read commands have been confirmed against firmware `LG-RDK_13.7.3-2509.5`. The CLI logs in for each command and logs out afterward to release the Hub's single admin session.
+The public Go package and `hub5` CLI support authenticated reads for system info, IPv4 DHCP settings, connected devices, and arbitrary GET paths. The CLI also has a guarded DHCP update command. Read operations have been confirmed against firmware `LG-RDK_13.7.3-2509.5`; the DHCP update has not been sent to a Hub.
 
 The initial bundle came from firmware `LG-RDK_13.7.3-2509.5`. The API is undocumented, firmware-specific, and may change. No write requests were sent while preparing this spec.
 
@@ -39,6 +39,21 @@ go build -o dist/hub5 ./cmd/hub5
 ./dist/hub5 get /network/ipv4/info
 ```
 
+`dhcp set` is dry-run by default. It reads the current settings, preserves unspecified fields, validates the proposed pool, and prints a change preview:
+
+```sh
+./dist/hub5 dhcp set --lease-seconds 43200
+```
+
+To send a lease-only update, add `--apply`. Changing the pool, subnet mask, or DHCP server state can briefly interrupt connectivity and may delete port-forward, port-filter, DMZ, and DHCP reservation rules; those changes require both `--apply` and `--confirm-disruption`:
+
+```sh
+./dist/hub5 dhcp set --start-address 192.168.0.20 --end-address 192.168.0.200
+./dist/hub5 dhcp set --start-address 192.168.0.20 --end-address 192.168.0.200 --apply --confirm-disruption
+```
+
+The command does not reboot the Hub. Check `hub5 dhcp` after applying a change.
+
 The CLI prompts for the Hub admin password without echoing it. For scripting, set `HUB5_PASSWORD`; do not put the password directly in command-line arguments. The Hub certificate is self-signed, so either provide a trusted PEM certificate with `--ca-cert` / `HUB5_CA_CERT`, or explicitly opt out of TLS verification with `--insecure` / `HUB5_INSECURE=1` on a trusted LAN.
 
 The default URL is `https://192.168.0.1/rest/v1`; override it with `--url` or `HUB5_URL`.
@@ -49,4 +64,4 @@ The default URL is `https://192.168.0.1/rest/v1`; override it with `--url` or `H
 go build ./cmd/hub5
 ```
 
-The API is unofficial, firmware-specific, and may change. No configuration write commands are implemented yet.
+The API is unofficial, firmware-specific, and may change. Configuration writes are limited to IPv4 DHCP settings.

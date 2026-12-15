@@ -145,12 +145,17 @@ winget:
     default_locale: en-GB
     tags: [cli, networking, homelab]
     repository:
-      owner: microsoft
+      owner: lexwebb
       name: winget-pkgs
+      branch: 'hub5-{{ .Version }}'
       token: '{{ .Env.PACKAGE_GITHUB_TOKEN }}'
       pull_request:
         enabled: true
         draft: true
+        base:
+          owner: microsoft
+          name: winget-pkgs
+          branch: master
     skip_upload: true
 
 nix:
@@ -159,6 +164,7 @@ nix:
     homepage: https://github.com/lexwebb/virgin-hub-5-management-api
     description: Unofficial CLI for the local Virgin Media Hub 5 management API
     license: mit
+    path: pkgs/hub5/default.nix
     repository:
       owner: lexwebb
       name: nur-packages

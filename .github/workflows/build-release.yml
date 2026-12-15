@@ -6,13 +6,20 @@ name: Build and release
     tags: ["v*.*.*"]
   pull_request:
   workflow_dispatch:
+    inputs:
+      release_tag:
+        description: Existing release tag to publish the Windows Chocolatey package for
+        required: true
+        type: string
 
 permissions:
   contents: read
 
 jobs:
   build:
-    if: github.event_name != 'push' || !startsWith(github.ref, 'refs/tags/v')
+    if: >-
+      (github.event_name != 'push' || !startsWith(github.ref, 'refs/tags/v')) &&
+      !(github.event_name == 'workflow_dispatch' && inputs.release_tag != '')
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
@@ -80,7 +87,11 @@ jobs:
           PACKAGE_GITHUB_TOKEN: ${{ secrets.PACKAGE_GITHUB_TOKEN }}
 
   chocolatey:
-    if: github.event_name == 'push' && startsWith(github.ref, 'refs/tags/v')
+    if: >-
+      always() && (
+        (github.event_name == 'push' && startsWith(github.ref, 'refs/tags/v') && needs.release.result == 'success') ||
+        (github.event_name == 'workflow_dispatch' && inputs.release_tag != '')
+      )
     needs: release
     runs-on: windows-latest
     permissions:
@@ -89,6 +100,7 @@ jobs:
       - uses: actions/checkout@v4
         with:
           fetch-depth: 0
+          ref: ${{ inputs.release_tag || github.ref }}
 
       - uses: actions/setup-go@v5
         with:
@@ -106,7 +118,7 @@ jobs:
         shell: pwsh
         env:
           GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
-          RELEASE_TAG: ${{ github.ref_name }}
+          RELEASE_TAG: ${{ inputs.release_tag || github.ref_name }}
         run: |
           $package = Get-ChildItem dist -Filter *.nupkg -Recurse | Select-Object -First 1
           if ($null -eq $package) { throw 'Chocolatey package was not generated' }

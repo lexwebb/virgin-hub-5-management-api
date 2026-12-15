@@ -3114,35 +3114,32 @@
         ],
         "responses": {
           "200": {
-            "description": "Successful response; response schema not exhaustively captured.",
+            "description": "Successful response. Verified against a Hub 5 running firmware LG-RDK_13.7.3-2509.5 on 2026-12-15.",
             "content": {
               "application/json": {
                 "schema": {
                   "type": "object",
                   "properties": {
-                    "reservedipaddresses": {
-                      "type": "object",
-                      "properties": {
-                        "rules": {
-                          "type": "array",
-                          "items": {
-                            "type": "object",
-                            "properties": {
-                              "macAddress": {
-                                "type": "string"
-                              },
-                              "ipAddress": {
-                                "type": "string",
-                                "format": "ipv4"
-                              }
-                            },
-                            "additionalProperties": true
+                    "rules": {
+                      "type": "array",
+                      "items": {
+                        "type": "object",
+                        "properties": {
+                          "macAddress": {
+                            "type": "string"
+                          },
+                          "ipAddress": {
+                            "type": "string",
+                            "format": "ipv4"
                           }
-                        }
-                      },
-                      "additionalProperties": true
+                        },
+                        "additionalProperties": true
+                      }
                     }
                   },
+                  "required": [
+                    "rules"
+                  ],
                   "additionalProperties": true
                 }
               }
@@ -3157,7 +3154,10 @@
             "bearerAuth": []
           }
         ],
-        "x-response-schema-inferred-from-ui": true,
+        "x-live-verified-on": {
+          "firmware": "LG-RDK_13.7.3-2509.5",
+          "date": "2026-12-15"
+        },
         "x-risk": "read-only"
       },
       "put": {

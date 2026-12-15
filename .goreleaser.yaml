@@ -1,0 +1,209 @@
+version: 2
+
+project_name: hub5
+
+builds:
+  - id: linux_amd64
+    main: ./cmd/hub5
+    binary: hub5
+    goos: [linux]
+    goarch: [amd64]
+    env: [CGO_ENABLED=0]
+    flags: [-trimpath]
+    ldflags:
+      - -s -w -X github.com/lexwebb/virgin-hub-5-management-api/internal/cli.Version={{ .Version }}
+  - id: linux_arm64
+    main: ./cmd/hub5
+    binary: hub5
+    goos: [linux]
+    goarch: [arm64]
+    env: [CGO_ENABLED=0]
+    flags: [-trimpath]
+    ldflags:
+      - -s -w -X github.com/lexwebb/virgin-hub-5-management-api/internal/cli.Version={{ .Version }}
+  - id: darwin_amd64
+    main: ./cmd/hub5
+    binary: hub5
+    goos: [darwin]
+    goarch: [amd64]
+    env: [CGO_ENABLED=0]
+    flags: [-trimpath]
+    ldflags:
+      - -s -w -X github.com/lexwebb/virgin-hub-5-management-api/internal/cli.Version={{ .Version }}
+  - id: darwin_arm64
+    main: ./cmd/hub5
+    binary: hub5
+    goos: [darwin]
+    goarch: [arm64]
+    env: [CGO_ENABLED=0]
+    flags: [-trimpath]
+    ldflags:
+      - -s -w -X github.com/lexwebb/virgin-hub-5-management-api/internal/cli.Version={{ .Version }}
+  - id: windows_amd64
+    main: ./cmd/hub5
+    binary: hub5
+    goos: [windows]
+    goarch: [amd64]
+    env: [CGO_ENABLED=0]
+    flags: [-trimpath]
+    ldflags:
+      - -s -w -X github.com/lexwebb/virgin-hub-5-management-api/internal/cli.Version={{ .Version }}
+  - id: windows_arm64
+    main: ./cmd/hub5
+    binary: hub5
+    goos: [windows]
+    goarch: [arm64]
+    env: [CGO_ENABLED=0]
+    flags: [-trimpath]
+    ldflags:
+      - -s -w -X github.com/lexwebb/virgin-hub-5-management-api/internal/cli.Version={{ .Version }}
+
+archives:
+  - id: linux_amd64
+    ids: [linux_amd64]
+    formats: [tar.gz]
+    name_template: '{{ .ProjectName }}_{{ .Version }}_linux_amd64'
+    files: [LICENSE, NOTICE.md]
+  - id: linux_arm64
+    ids: [linux_arm64]
+    formats: [tar.gz]
+    name_template: '{{ .ProjectName }}_{{ .Version }}_linux_arm64'
+    files: [LICENSE, NOTICE.md]
+  - id: darwin_amd64
+    ids: [darwin_amd64]
+    formats: [tar.gz]
+    name_template: '{{ .ProjectName }}_{{ .Version }}_darwin_amd64'
+    files: [LICENSE, NOTICE.md]
+  - id: darwin_arm64
+    ids: [darwin_arm64]
+    formats: [tar.gz]
+    name_template: '{{ .ProjectName }}_{{ .Version }}_darwin_arm64'
+    files: [LICENSE, NOTICE.md]
+  - id: windows_amd64
+    ids: [windows_amd64]
+    formats: [zip]
+    name_template: '{{ .ProjectName }}_{{ .Version }}_windows_amd64'
+    files: [LICENSE, NOTICE.md]
+  - id: windows_arm64
+    ids: [windows_arm64]
+    formats: [zip]
+    name_template: '{{ .ProjectName }}_{{ .Version }}_windows_arm64'
+    files: [LICENSE, NOTICE.md]
+
+checksum:
+  name_template: checksums.txt
+
+changelog:
+  use: github-native
+
+release:
+  github:
+    owner: lexwebb
+    name: virgin-hub-5-management-api
+  draft: false
+  prerelease: auto
+  mode: replace
+
+homebrew_casks:
+  - name: hub5
+    ids: [darwin_amd64, darwin_arm64]
+    binaries: [hub5]
+    homepage: https://github.com/lexwebb/virgin-hub-5-management-api
+    description: Unofficial CLI for the local Virgin Media Hub 5 management API
+    repository:
+      owner: lexwebb
+      name: homebrew-tap
+      token: '{{ .Env.PACKAGE_GITHUB_TOKEN }}'
+    skip_upload: true
+
+scoops:
+  - name: hub5
+    ids: [windows_amd64, windows_arm64]
+    homepage: https://github.com/lexwebb/virgin-hub-5-management-api
+    description: Unofficial CLI for the local Virgin Media Hub 5 management API
+    license: MIT
+    repository:
+      owner: lexwebb
+      name: scoop-bucket
+      token: '{{ .Env.PACKAGE_GITHUB_TOKEN }}'
+    skip_upload: true
+
+winget:
+  - name: hub5
+    ids: [windows_amd64, windows_arm64]
+    publisher: lexwebb
+    package_identifier: lexwebb.hub5
+    short_description: Unofficial CLI for the local Virgin Media Hub 5 management API
+    license: MIT
+    homepage: https://github.com/lexwebb/virgin-hub-5-management-api
+    publisher_url: https://github.com/lexwebb
+    publisher_support_url: https://github.com/lexwebb/virgin-hub-5-management-api/issues
+    default_locale: en-GB
+    tags: [cli, networking, homelab]
+    repository:
+      owner: microsoft
+      name: winget-pkgs
+      token: '{{ .Env.PACKAGE_GITHUB_TOKEN }}'
+      pull_request:
+        enabled: true
+        draft: true
+    skip_upload: true
+
+nix:
+  - name: hub5
+    ids: [linux_amd64, linux_arm64]
+    homepage: https://github.com/lexwebb/virgin-hub-5-management-api
+    description: Unofficial CLI for the local Virgin Media Hub 5 management API
+    license: mit
+    repository:
+      owner: lexwebb
+      name: nur-packages
+      token: '{{ .Env.PACKAGE_GITHUB_TOKEN }}'
+    skip_upload: true
+
+aurs:
+  - name: hub5-bin
+    ids: [linux_amd64]
+    homepage: https://github.com/lexwebb/virgin-hub-5-management-api
+    description: Unofficial CLI for the local Virgin Media Hub 5 management API
+    license: MIT
+    private_key: '{{ .Env.AUR_PRIVATE_KEY }}'
+    skip_upload: true
+
+chocolateys:
+  - name: hub5
+    ids: [windows_amd64]
+    title: Hub 5 management CLI
+    authors: lexwebb
+    project_url: https://github.com/lexwebb/virgin-hub-5-management-api
+    license_url: https://github.com/lexwebb/virgin-hub-5-management-api/blob/main/LICENSE
+    package_source_url: https://github.com/lexwebb/virgin-hub-5-management-api
+    bug_tracker_url: https://github.com/lexwebb/virgin-hub-5-management-api/issues
+    summary: Unofficial CLI for the local Virgin Media Hub 5 management API
+    description: Unofficial CLI for the local Virgin Media Hub 5 management API
+    api_key: '{{ .Env.CHOCOLATEY_API_KEY }}'
+    skip_publish: true
+
+nfpms:
+  - id: linux-packages
+    package_name: hub5
+    vendor: lexwebb
+    homepage: https://github.com/lexwebb/virgin-hub-5-management-api
+    maintainer: lexwebb
+    description: Unofficial CLI for the local Virgin Media Hub 5 management API
+    license: MIT
+    formats: [deb, rpm, apk, archlinux]
+    ids: [linux_amd64, linux_arm64]
+    bindir: /usr/bin
+
+snapcrafts:
+  - name: hub5
+    ids: [linux_amd64]
+    summary: Unofficial CLI for the local Virgin Media Hub 5 management API
+    description: Unofficial CLI for the local Virgin Media Hub 5 management API
+    grade: stable
+    confinement: strict
+    publish: false
+
+announce:
+  skip: true

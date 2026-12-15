@@ -16,7 +16,7 @@ Build locally with Go 1.26 or newer:
 go build -o dist/hub5 ./cmd/hub5
 ```
 
-Tagged [GitHub releases](https://github.com/lexwebb/virgin-hub-5-management-api/releases) include Linux, macOS, and Windows archives for amd64 and arm64, SHA-256 checksums, and generated release notes. See the [CLI guide](docs/cli.md) for download and install instructions.
+Tagged [GitHub releases](https://github.com/lexwebb/virgin-hub-5-management-api/releases) include Linux, macOS, and Windows archives for amd64 and arm64, Linux packages, SHA-256 checksums, and generated release notes. Package-manager setup for Homebrew, Scoop, WinGet, Nix, AUR, Chocolatey, and Snap is tracked in the [distribution guide](docs/distribution.md). See the [CLI guide](docs/cli.md) for download and install instructions.
 
 ## Quick start
 

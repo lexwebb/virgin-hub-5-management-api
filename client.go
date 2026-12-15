@@ -15,6 +15,8 @@ import (
 	"strings"
 	"sync"
 	"time"
+
+	apispec "github.com/lexwebb/virgin-hub-5-management-api/openapi"
 )
 
 const defaultAPIURL = "https://192.168.0.1/rest/v1"
@@ -143,15 +145,64 @@ func (c *Client) Logout(ctx context.Context) error {
 
 // Get fetches a JSON endpoint using the active admin session.
 func (c *Client) Get(ctx context.Context, path string) (json.RawMessage, error) {
+	return c.Request(ctx, http.MethodGet, path, nil)
+}
+
+// Request calls an authenticated Hub API endpoint and returns its JSON response.
+// The method must be GET, POST, PUT, PATCH, or DELETE; path must be relative to
+// the configured API base URL. Write operations are sent immediately, so callers
+// should obtain explicit confirmation before invoking them.
+func (c *Client) Request(ctx context.Context, method, path string, body json.RawMessage) (json.RawMessage, error) {
 	token := c.sessionToken()
 	if token == "" {
 		return nil, errors.New("not logged in")
 	}
+	method = strings.ToUpper(method)
+	switch method {
+	case http.MethodGet, http.MethodPost, http.MethodPut, http.MethodPatch, http.MethodDelete:
+	default:
+		return nil, fmt.Errorf("unsupported Hub API method %q", method)
+	}
+	if err := validateAPIPath(path); err != nil {
+		return nil, err
+	}
+	if method == http.MethodGet && len(body) > 0 {
+		return nil, errors.New("GET requests cannot include a body")
+	}
+	if err := apispec.Validate(method, path, body); err != nil {
+		return nil, err
+	}
+	var payload any
+	if len(body) > 0 {
+		if !json.Valid(body) {
+			return nil, errors.New("request body must be valid JSON")
+		}
+		payload = body
+	}
 	var raw json.RawMessage
-	if err := c.request(ctx, http.MethodGet, path, nil, token, &raw); err != nil {
+	if err := c.request(ctx, method, path, payload, token, &raw); err != nil {
 		return nil, err
 	}
 	return raw, nil
+}
+
+func validateAPIPath(path string) error {
+	if !strings.HasPrefix(path, "/") || strings.HasPrefix(path, "//") {
+		return errors.New("API path must start with one slash, for example /network/ipv4/info")
+	}
+	if strings.ContainsAny(path, "#\\\r\n\x00") {
+		return errors.New("API path cannot contain a fragment, backslash, or control character")
+	}
+	u, err := url.ParseRequestURI(path)
+	if err != nil || u.IsAbs() || u.Host != "" {
+		return errors.New("API path must be a relative path on the configured Hub")
+	}
+	for _, segment := range strings.Split(u.Path, "/") {
+		if segment == "." || segment == ".." {
+			return errors.New("API path cannot contain dot segments")
+		}
+	}
+	return nil
 }
 
 // IPv4DHCPSettings is the Hub's current DHCP configuration and address filters.

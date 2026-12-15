@@ -8,10 +8,12 @@ import (
 	"fmt"
 	"io"
 	"os"
+	"sort"
 	"strings"
 	"time"
 
 	hub5 "github.com/lexwebb/virgin-hub-5-management-api"
+	apispec "github.com/lexwebb/virgin-hub-5-management-api/openapi"
 	cli "github.com/urfave/cli/v3"
 	"golang.org/x/term"
 )
@@ -72,11 +74,21 @@ func New() *cli.Command {
 				}
 				return printEndpoint(ctx, cmd, path)
 			}},
+			{Name: "set", Usage: "Validate or send a documented write operation (POST, PUT, PATCH, DELETE)", ArgsUsage: "METHOD PATH", Flags: []cli.Flag{
+				&cli.StringFlag{Name: "body", Usage: "JSON request body"},
+				&cli.StringFlag{Name: "body-file", Usage: "Read JSON request body from a file"},
+				&cli.BoolFlag{Name: "apply", Usage: "Send the request (without this flag, only validate)"},
+				&cli.BoolFlag{Name: "confirm-destructive", Usage: "Confirm DELETE, reboot, factory reset, or modem mode changes"},
+			}, Action: runSet},
+			{Name: "endpoints", Usage: "List documented Hub API operations", Action: listEndpoints},
 		},
 	}
 }
 
 func printEndpoint(ctx context.Context, cmd *cli.Command, path string) error {
+	if err := apispec.Validate("GET", path, nil); err != nil {
+		return err
+	}
 	client, err := newSession(ctx, cmd)
 	if err != nil {
 		return err
@@ -97,6 +109,90 @@ func printEndpoint(ctx context.Context, cmd *cli.Command, path string) error {
 		return fmt.Errorf("read succeeded, but could not release the Hub admin session: %w", logoutErr)
 	}
 	return writeJSON(cmd.Writer, result)
+}
+
+func runSet(ctx context.Context, cmd *cli.Command) error {
+	if cmd.NArg() != 2 {
+		return errors.New("usage: hub5 set METHOD PATH [--body JSON | --body-file FILE] [--apply]")
+	}
+	method := strings.ToUpper(cmd.Args().Get(0))
+	switch method {
+	case "POST", "PUT", "PATCH", "DELETE":
+	default:
+		return errors.New("set method must be POST, PUT, PATCH, or DELETE")
+	}
+	path := cmd.Args().Get(1)
+	if cmd.IsSet("body") && cmd.IsSet("body-file") {
+		return errors.New("choose either --body or --body-file")
+	}
+	var body []byte
+	if cmd.IsSet("body") {
+		body = []byte(cmd.String("body"))
+	}
+	if cmd.IsSet("body-file") {
+		data, err := os.ReadFile(cmd.String("body-file"))
+		if err != nil {
+			return fmt.Errorf("read request body file: %w", err)
+		}
+		body = data
+	}
+	if err := apispec.Validate(method, path, body); err != nil {
+		return err
+	}
+	destructive := method == "DELETE" || path == "/system/reboot" || path == "/system/factoryreset" || path == "/system/modemmode"
+	if !cmd.Bool("apply") {
+		if destructive {
+			_, err := fmt.Fprintf(cmd.Writer, "Valid %s request for %s. Dry run only; add --apply --confirm-destructive to send it.\n", method, path)
+			return err
+		}
+		_, err := fmt.Fprintf(cmd.Writer, "Valid %s request for %s. Dry run only; add --apply to send it.\n", method, path)
+		return err
+	}
+	if destructive && !cmd.Bool("confirm-destructive") {
+		return errors.New("refusing destructive request without --confirm-destructive")
+	}
+	client, err := newSession(ctx, cmd)
+	if err != nil {
+		return err
+	}
+	defer client.CloseIdleConnections()
+	result, requestErr := client.Request(ctx, method, path, body)
+	logoutCtx, cancel := context.WithTimeout(context.Background(), 4*time.Second)
+	defer cancel()
+	logoutErr := client.Logout(logoutCtx)
+	if requestErr != nil && logoutErr != nil {
+		return errors.Join(requestErr, fmt.Errorf("release Hub admin session: %w", logoutErr))
+	}
+	if requestErr != nil {
+		return requestErr
+	}
+	if logoutErr != nil {
+		return fmt.Errorf("request succeeded, but could not release the Hub admin session: %w", logoutErr)
+	}
+	if len(result) == 0 {
+		_, err = fmt.Fprintf(cmd.Writer, "%s %s succeeded with an empty response.\n", method, path)
+		return err
+	}
+	return writeJSON(cmd.Writer, result)
+}
+
+func listEndpoints(_ context.Context, cmd *cli.Command) error {
+	endpoints, err := apispec.Endpoints()
+	if err != nil {
+		return err
+	}
+	sort.Slice(endpoints, func(i, j int) bool {
+		if endpoints[i].Path == endpoints[j].Path {
+			return endpoints[i].Method < endpoints[j].Method
+		}
+		return endpoints[i].Path < endpoints[j].Path
+	})
+	for _, endpoint := range endpoints {
+		if _, err := fmt.Fprintf(cmd.Writer, "%-6s %-48s %s\n", endpoint.Method, endpoint.Path, endpoint.Summary); err != nil {
+			return err
+		}
+	}
+	return nil
 }
 
 func newSession(ctx context.Context, cmd *cli.Command) (*hub5.Client, error) {

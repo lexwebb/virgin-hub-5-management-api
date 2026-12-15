@@ -39,7 +39,19 @@ GitHub Actions builds Linux, macOS, and Windows archives for amd64 and arm64 on 
 ./dist/hub5 devices
 ./dist/hub5 devices --all
 ./dist/hub5 get /network/ipv4/info
+./dist/hub5 endpoints
 ```
+
+`hub5 get PATH` and `hub5 set METHOD PATH` use the embedded OpenAPI document to match the operation and validate path/query parameters and JSON request bodies. `set` previews validation without sending a request; add `--apply` to send it. `DELETE`, reboot, factory reset, and modem mode changes also require `--confirm-destructive`. Run `hub5 endpoints` to list the documented operations.
+
+```sh
+./dist/hub5 set PUT /network/dns --body-file dns.json
+./dist/hub5 set PUT /network/dns --body-file dns.json --apply
+```
+
+Use `--body-file` for sensitive values so JSON does not end up in shell history or process listings.
+
+Most request and response schemas were inferred from the Hub's UI bundle and are not exhaustively verified. Validation therefore reflects the current spec and can be incomplete or overly strict if the inferred schema differs from the firmware.
 
 `dhcp set` is dry-run by default. It reads the current settings, preserves unspecified fields, validates the proposed pool, and prints a change preview:
 

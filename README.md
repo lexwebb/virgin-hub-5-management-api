@@ -28,6 +28,8 @@ Requires Go 1.26 or newer.
 go build -o dist/hub5 ./cmd/hub5
 ```
 
+GitHub Actions builds Linux, macOS, and Windows archives for amd64 and arm64 on pushes to `main` and pull requests. To publish a release, push a semantic version tag such as `v0.2.0`; Actions builds the same archives, attaches SHA-256 checksums, and creates GitHub release notes from commits and merged pull requests since the previous release. The CLI's `--version` output uses the tag version.
+
 ## Use
 
 ```sh

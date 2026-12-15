@@ -16,12 +16,15 @@ import (
 	"golang.org/x/term"
 )
 
+// Version is set at build time for tagged releases.
+var Version = "dev"
+
 // New builds the hub5 command tree.
 func New() *cli.Command {
 	return &cli.Command{
 		Name:                  "hub5",
 		Usage:                 "Read and manage a Virgin Media Hub 5 on your local network",
-		Version:               "0.1.0",
+		Version:               Version,
 		EnableShellCompletion: true,
 		Flags: []cli.Flag{
 			&cli.StringFlag{Name: "url", Value: "https://192.168.0.1/rest/v1", Sources: cli.EnvVars("HUB5_URL"), Usage: "Hub API base URL"},

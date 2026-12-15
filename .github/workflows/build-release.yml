@@ -1,0 +1,77 @@
+name: Build and release
+
+"on":
+  push:
+    branches: [main]
+    tags: ["v*.*.*"]
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-go@v5
+        with:
+          go-version: "1.26.x"
+          check-latest: true
+          cache: true
+
+      - name: Build release archives
+        shell: bash
+        env:
+          REF_NAME: ${{ github.ref_name }}
+          REF_TYPE: ${{ github.ref_type }}
+        run: |
+          set -euo pipefail
+          version=dev
+          if [[ "$REF_TYPE" == tag ]]; then
+            version="${REF_NAME#v}"
+          fi
+          mkdir -p dist/release
+          targets=("linux amd64" "linux arm64" "darwin amd64" "darwin arm64" "windows amd64" "windows arm64")
+          for target in "${targets[@]}"; do
+            read -r goos goarch <<< "$target"
+            name="hub5_${version}_${goos}_${goarch}"
+            suffix=""
+            if [[ "$goos" == windows ]]; then suffix=".exe"; fi
+            GOOS="$goos" GOARCH="$goarch" CGO_ENABLED=0 go build -trimpath \
+              -ldflags="-s -w -X github.com/lexwebb/virgin-hub-5-management-api/internal/cli.Version=$version" \
+              -o "dist/release/${name}${suffix}" ./cmd/hub5
+            if [[ "$goos" == windows ]]; then
+              (cd dist/release && zip -q "${name}.zip" "${name}${suffix}")
+            else
+              tar -czf "dist/release/${name}.tar.gz" -C dist/release "${name}${suffix}"
+            fi
+            rm "dist/release/${name}${suffix}"
+          done
+          (cd dist/release && sha256sum * > checksums.txt)
+
+      - uses: actions/upload-artifact@v4
+        with:
+          name: release-assets
+          path: dist/release/*
+          if-no-files-found: error
+          retention-days: 7
+
+  release:
+    if: github.event_name == 'push' && startsWith(github.ref, 'refs/tags/v')
+    needs: build
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/download-artifact@v4
+        with:
+          name: release-assets
+          path: dist/release
+
+      - name: Publish GitHub release with generated notes
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: gh release create "$GITHUB_REF_NAME" dist/release/* --verify-tag --generate-notes --title "$GITHUB_REF_NAME"

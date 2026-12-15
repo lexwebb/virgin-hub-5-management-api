@@ -933,6 +933,27 @@
                             },
                             "additionalProperties": true
                           }
+                        },
+                        "maxIps": {
+                          "type": "integer",
+                          "minimum": 1
+                        },
+                        "blockedIps": {
+                          "type": "array",
+                          "items": {
+                            "type": "object",
+                            "properties": {
+                              "lanBlockedSubnetIp": {
+                                "type": "string",
+                                "format": "ipv4"
+                              },
+                              "lanBlockedSubnetMask": {
+                                "type": "string",
+                                "format": "ipv4"
+                              }
+                            },
+                            "additionalProperties": true
+                          }
                         }
                       },
                       "additionalProperties": true
@@ -955,7 +976,11 @@
             "bearerAuth": []
           }
         ],
-        "x-response-schema-inferred-from-ui": true
+        "x-response-schema-inferred-from-ui": true,
+        "x-live-verified-on": {
+          "firmware": "LG-RDK_13.7.3-2509.5",
+          "date": "2026-12-15"
+        }
       },
       "put": {
         "operationId": "putNetworkIpv4Dhcp",
@@ -4101,6 +4126,23 @@
               "application/json": {
                 "schema": {
                   "type": "object",
+                  "properties": {
+                    "info": {
+                      "type": "object",
+                      "properties": {
+                        "modelName": {
+                          "type": "string"
+                        },
+                        "softwareVersion": {
+                          "type": "string"
+                        },
+                        "hardwareVersion": {
+                          "type": "string"
+                        }
+                      },
+                      "additionalProperties": true
+                    }
+                  },
                   "additionalProperties": true
                 }
               }
@@ -4114,7 +4156,11 @@
           {
             "bearerAuth": []
           }
-        ]
+        ],
+        "x-live-verified-on": {
+          "firmware": "LG-RDK_13.7.3-2509.5",
+          "date": "2026-12-15"
+        }
       }
     },
     "/system/info_": {
@@ -6235,13 +6281,13 @@
   "x-source": {
     "source": "Live /index.js bundle on the local Hub 5 admin UI; HTTP method and route strings parsed from frontend calls.",
     "firmware": "LG-RDK_13.7.3-2509.5 (reported by user)",
-    "capturedAt": "2026-12-14",
+    "capturedAt": "2026-12-15",
     "limitations": [
       "No write operations were sent during extraction.",
-      "Authenticated DHCP read was blocked by error code 65545 (existing admin session).",
       "Most request and response schemas are generic; only UI payloads directly inspected are expanded.",
       "Some endpoints may be unavailable or feature-gated on this Hub.",
-      "Inferred schemas reflect UI construction/access patterns and may omit optional firmware-specific fields."
+      "Inferred schemas reflect UI construction/access patterns and may omit optional firmware-specific fields.",
+      "Authenticated read-only system-info and DHCP requests succeeded on firmware LG-RDK_13.7.3-2509.5; configuration writes have not been sent."
     ]
   }
 }

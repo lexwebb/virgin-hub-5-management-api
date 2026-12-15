@@ -6,7 +6,7 @@ An unofficial, local-network management API for the Virgin Media Hub 5 (Sagemcom
 
 The [`openapi/openapi.json`](openapi/openapi.json) spec was extracted from the Hub 5 admin UI JavaScript bundle. It lists 82 paths and 119 operations. Request bodies and selected responses are inferred from how the UI constructs requests and reads responses; they have not all been verified against authenticated API traffic.
 
-The public Go package and `hub5` CLI currently support authenticated read-only requests for system info, IPv4 DHCP settings, connected devices, and arbitrary GET paths. The CLI logs in for each command and logs out afterward to release the Hub's single admin session.
+The public Go package and `hub5` CLI currently support authenticated read-only requests for system info, IPv4 DHCP settings, connected devices, and arbitrary GET paths. The read commands have been confirmed against firmware `LG-RDK_13.7.3-2509.5`. The CLI logs in for each command and logs out afterward to release the Hub's single admin session.
 
 The initial bundle came from firmware `LG-RDK_13.7.3-2509.5`. The API is undocumented, firmware-specific, and may change. No write requests were sent while preparing this spec.
 
@@ -16,6 +16,7 @@ The initial bundle came from firmware `LG-RDK_13.7.3-2509.5`. The API is undocum
 - Authentication: bearer token from `POST /user/login`
 - The Hub allows one admin session at a time. Close or log out of the admin UI before using another authenticated client.
 - The Hub uses a self-signed certificate. Clients should handle trust explicitly and avoid sending credentials over an untrusted network.
+- The Go client uses HTTP/1.1 because this firmware emitted malformed HTTP/2 frames after otherwise successful responses.
 
 Use this only with a Hub you own or are authorized to manage. Do not commit passwords, session tokens, device serials, or MAC addresses.
 

@@ -63,6 +63,9 @@ func New(options Options) (*Client, error) {
 	httpClient := options.HTTPClient
 	if httpClient == nil {
 		transport := http.DefaultTransport.(*http.Transport).Clone()
+		// The Hub's HTTP/2 implementation returned DATA after END_STREAM during
+		// live reads; HTTP/1.1 responses were clean, so avoid HTTP/2 negotiation.
+		transport.ForceAttemptHTTP2 = false
 		tlsConfig := &tls.Config{MinVersion: tls.VersionTLS12}
 		if options.InsecureTLS {
 			// This is an explicit opt-in for a Hub's self-signed certificate.

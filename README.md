@@ -34,6 +34,18 @@ scoop bucket add hub5 https://github.com/lexwebb/scoop-bucket
 scoop install hub5
 ```
 
+Linux with Nix flakes from the public [NUR package repository](https://github.com/lexwebb/nur-packages):
+
+```sh
+nix profile install github:lexwebb/nur-packages#hub5
+```
+
+On Windows, install through WinGet after Microsoft's first manifest review is merged:
+
+```powershell
+winget install --id lexwebb.hub5 --exact
+```
+
 Linux packages for Debian, Fedora/RHEL, Alpine, and Arch Linux, plus a Snap package, are attached to the [GitHub Releases](https://github.com/lexwebb/virgin-hub-5-management-api/releases) page. Windows and macOS archives are available there too. See the [distribution guide](docs/distribution.md) for the current status of other registries.
 
 ## Quick start

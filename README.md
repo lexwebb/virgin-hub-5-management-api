@@ -18,6 +18,24 @@ go build -o dist/hub5 ./cmd/hub5
 
 Tagged [GitHub releases](https://github.com/lexwebb/virgin-hub-5-management-api/releases) include Linux, macOS, and Windows archives for amd64 and arm64, Linux packages, SHA-256 checksums, and generated release notes. Package-manager setup for Homebrew, Scoop, WinGet, Nix, AUR, Chocolatey, and Snap is tracked in the [distribution guide](docs/distribution.md). See the [CLI guide](docs/cli.md) for download and install instructions.
 
+### Install from a package manager
+
+macOS with the public [Homebrew tap](https://github.com/lexwebb/homebrew-tap):
+
+```sh
+brew tap lexwebb/tap
+brew install --cask hub5
+```
+
+Windows with the public [Scoop bucket](https://github.com/lexwebb/scoop-bucket):
+
+```powershell
+scoop bucket add hub5 https://github.com/lexwebb/scoop-bucket
+scoop install hub5
+```
+
+Linux packages for Debian, Fedora/RHEL, Alpine, and Arch Linux, plus a Snap package, are attached to the [GitHub Releases](https://github.com/lexwebb/virgin-hub-5-management-api/releases) page. Windows and macOS archives are available there too. See the [distribution guide](docs/distribution.md) for the current status of other registries.
+
 ## Quick start
 
 ```sh

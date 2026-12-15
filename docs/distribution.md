@@ -4,12 +4,12 @@ Releases use GoReleaser (`.goreleaser.yaml`) and are created when a `v*.*.*` tag
 
 ## Package manager integrations
 
-The GoReleaser configuration includes the applicable package manager integrations below. External publishing is currently disabled in the config until the required accounts, repositories, and credentials are ready. This keeps the GitHub release independent of third-party services.
+The GoReleaser configuration includes the applicable package manager integrations below. Automated publishing to external registries is disabled until the required accounts, repositories, and credentials are ready. The v0.1.1 Homebrew cask and Scoop manifest have been seeded in their public repositories.
 
 | Ecosystem | GoReleaser integration | Current setup | Needed to publish |
 | --- | --- | --- | --- |
-| Homebrew | Cask | Targets `lexwebb/homebrew-tap` | Set `homebrew_casks[].skip_upload` to `false` and add a fine-grained GitHub token as the `PACKAGE_GITHUB_TOKEN` Actions secret, with Contents write access to the tap. |
-| Scoop | Bucket manifest | Public bucket at [lexwebb/scoop-bucket](https://github.com/lexwebb/scoop-bucket) | Set `scoops[].skip_upload` to `false`; the same `PACKAGE_GITHUB_TOKEN` can write to this bucket. |
+| Homebrew | Cask | v0.1.1 is published in the public [lexwebb/homebrew-tap](https://github.com/lexwebb/homebrew-tap) | To automate future tap updates, set `homebrew_casks[].skip_upload` to `false` and add a fine-grained GitHub token as the `PACKAGE_GITHUB_TOKEN` Actions secret, with Contents write access to the tap. |
+| Scoop | Bucket manifest | v0.1.1 is published in the public [lexwebb/scoop-bucket](https://github.com/lexwebb/scoop-bucket) | To automate future bucket updates, set `scoops[].skip_upload` to `false`; the same `PACKAGE_GITHUB_TOKEN` can write to this bucket. |
 | WinGet | Manifest pull request | Targets Microsoft's `winget-pkgs` | Configure the GoReleaser repository as a fork and open a PR to Microsoft's repository; requires GitHub credentials and a successful upstream submission. |
 | Nix | NUR package | Configured for `lexwebb/nur-packages` | Set up/register the NUR repository and package structure, then enable `nix[].skip_upload` and provide write access. |
 | Arch Linux | AUR binary package | AUR package metadata configured | Register `hub5-bin` on AUR, add an AUR SSH deploy key as the `AUR_PRIVATE_KEY` Actions secret, and enable `aurs[].skip_upload`. |
